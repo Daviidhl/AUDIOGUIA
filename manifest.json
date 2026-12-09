@@ -1,0 +1,25 @@
+{
+  "name": "Sant Patrici - Experiencia Sensorial",
+  "short_name": "Sant Patrici",
+  "description": "Audioguía inmersiva Sant Patrici",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0C7B6B",
+  "theme_color": "#0C7B6B",
+  "icons": [
+    {
+      "src": "img/logo-santpatrici.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "img/logo-santpatrici.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

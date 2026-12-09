@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Sant Patrici · Experiencia Sensorial</title>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0C7B6B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sant Patrici">
+<link rel="apple-touch-icon" href="img/logo-santpatrici.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: 'Elysian';
+  src: url('fonts/Elysian-Regular.woff2') format('woff2'),
+       url('fonts/Elysian-Regular.woff') format('woff'),
+       url('fonts/Elysian-Regular.ttf') format('truetype');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Elysian';
+  src: url('fonts/Elysian-Bold.woff2') format('woff2'),
+       url('fonts/Elysian-Bold.woff') format('woff'),
+       url('fonts/Elysian-Bold.ttf') format('truetype');
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --verde:#0C7B6B;--verde-oscuro:#095C50;--verde-brand:#0a7c6a;
+  --dorado:#C8A951;--crema:#FAF8F3;--texto:#2D2D2D;--gris:#8A8A8A;--radius:16px;
+}
+body{font-family:'Montserrat',sans-serif;background:var(--crema);color:var(--texto);min-height:100vh;min-height:100dvh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,.font-elysian{font-family:'Elysian','Cormorant Garamond','Georgia',serif}
+.screen{display:none}
+#welcome,#detail,#endscreen{min-height:100vh;min-height:100dvh}
+.screen.active{display:flex;flex-direction:column}
+
+/* WELCOME */
+#welcome{background:linear-gradient(160deg,#0a6e60,#0C7B6B 40%,#10957f);color:#fff;align-items:center;justify-content:center;text-align:center;padding:2rem 1.5rem;position:relative;overflow:hidden}
+#welcome::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 10px,rgba(255,255,255,.03) 10px,rgba(255,255,255,.03) 20px);pointer-events:none}
+.welcome-logo{width:180px;height:auto;margin-bottom:1.8rem;position:relative;z-index:1;filter:brightness(0) invert(1)}
+#welcome .subtitle{font-family:'Montserrat',sans-serif;font-size:.7rem;letter-spacing:5px;opacity:.7;margin-bottom:2.5rem;font-weight:400;position:relative;z-index:1}
+.lang-selector{display:flex;gap:.5rem;margin-bottom:2.5rem;flex-wrap:wrap;justify-content:center;position:relative;z-index:1}
+.lang-btn{padding:.55rem 1rem;border:1.5px solid rgba(255,255,255,.45);border-radius:8px;background:transparent;color:#fff;font-family:'Montserrat',sans-serif;font-size:.78rem;font-weight:600;cursor:pointer;letter-spacing:1px;transition:all .25s;-webkit-tap-highlight-color:transparent}
+.lang-btn:hover,.lang-btn.active{background:#fff;color:var(--verde);border-color:#fff}
+.start-btn{background:#fff;color:var(--verde);border:none;padding:1rem 2.5rem;border-radius:50px;font-family:'Montserrat',sans-serif;font-size:.82rem;font-weight:700;letter-spacing:3px;cursor:pointer;transition:transform .2s,box-shadow .2s;position:relative;z-index:1}
+.start-btn:active{transform:scale(.97)}
+
+/* STOP LIST */
+#stoplist{background:var(--crema)}
+.list-header{background:var(--verde);color:#fff;padding:1.2rem 1.5rem 2rem;text-align:center;border-radius:0 0 24px 24px}
+.header-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem}
+.header-lang{font-size:.75rem;background:rgba(255,255,255,.15);padding:.6rem 1.2rem;border-radius:24px;cursor:pointer;border:1.5px solid rgba(255,255,255,.35);color:#fff;font-family:'Montserrat',sans-serif;letter-spacing:1.5px;transition:background .2s;font-weight:500}
+.header-lang:active{background:rgba(255,255,255,.2)}
+.list-logo{height:50px;width:auto;filter:brightness(0) invert(1)}
+.list-header h2{font-size:1.5rem;margin-bottom:.15rem;letter-spacing:2px}
+.list-header .sub{font-size:.75rem;letter-spacing:4px;opacity:.85;margin-top:.5rem}
+.stops-container{padding:1.2rem 1rem .5rem}
+.stop-card{display:flex;align-items:center;background:#fff;border-radius:var(--radius);padding:1.3rem 1.2rem;margin-bottom:1rem;cursor:pointer;transition:transform .2s,box-shadow .2s;box-shadow:0 2px 8px rgba(0,0,0,.05);-webkit-tap-highlight-color:transparent}
+.stop-card:active{transform:scale(.98);box-shadow:0 2px 12px rgba(0,0,0,.1)}
+.stop-num{width:48px;height:48px;border-radius:50%;background:var(--verde);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.1rem;flex-shrink:0;margin-right:1.2rem}
+.stop-num.sub{font-size:.75rem;background:var(--dorado)}
+.stop-info{flex:1}
+.stop-cat{font-size:.6rem;letter-spacing:2px;color:var(--gris);font-weight:600;margin-bottom:.15rem;display:none}
+.stop-title{font-family:'Montserrat',sans-serif;font-size:.95rem;font-weight:400;color:var(--texto);letter-spacing:.5px}
+.stop-arrow{color:var(--verde);font-size:1.2rem;margin-left:.5rem;opacity:.5}
+
+/* STOP DETAIL */
+#detail{background:var(--crema)}
+.detail-header{background:linear-gradient(160deg,#0a6e60,#0C7B6B 40%,#10957f);color:#fff;padding:1.2rem 1.5rem 2.5rem;text-align:center;position:relative;border-radius:0 0 24px 24px}
+.detail-header::before{content:'';position:absolute;inset:0;border-radius:0 0 24px 24px;background:repeating-linear-gradient(45deg,transparent,transparent 10px,rgba(255,255,255,.02) 10px,rgba(255,255,255,.02) 20px);pointer-events:none}
+.detail-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;position:relative;z-index:1}
+.back-btn{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.back-btn:active{background:rgba(255,255,255,.1)}
+.detail-logo{height:28px;width:auto;filter:brightness(0) invert(1);position:relative;z-index:1}
+.detail-header .num{width:52px;height:52px;border-radius:50%;border:2px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;margin:0 auto .8rem;font-size:1.2rem;font-weight:700;position:relative;z-index:1;font-family:'Montserrat',sans-serif}
+.detail-header .cat{font-size:.65rem;letter-spacing:3px;opacity:.7;margin-bottom:.3rem;position:relative;z-index:1}
+.detail-header h2{font-family:'Elysian','Cormorant Garamond',serif;font-size:1.6rem;font-weight:400;line-height:1.3;position:relative;z-index:1}
+.detail-body{padding:1.2rem}
+.player-card{background:#fff;border-radius:var(--radius);padding:1.5rem;box-shadow:0 2px 12px rgba(0,0,0,.06);margin-bottom:1rem}
+.player-controls{display:flex;align-items:center;justify-content:center;gap:1.2rem;margin-bottom:1rem}
+.ctrl-btn{width:42px;height:42px;border-radius:50%;border:none;background:transparent;color:var(--gris);font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.ctrl-btn:active{background:rgba(0,0,0,.05)}
+.play-btn{width:64px;height:64px;border-radius:50%;border:none;background:var(--verde);color:#fff;font-size:1.5rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .15s}
+.play-btn:active{transform:scale(.93)}
+.speed-btn{font-family:'Montserrat',sans-serif;font-size:.75rem;font-weight:600;color:var(--verde);border:1.5px solid var(--verde);width:auto;padding:0 .7rem}
+.progress-wrap{display:flex;align-items:center;gap:.6rem}
+.progress-time{font-size:.7rem;color:var(--gris);min-width:32px;font-variant-numeric:tabular-nums}
+.progress-bar{flex:1;height:4px;background:#e8e8e8;border-radius:4px;overflow:hidden;cursor:pointer;position:relative}
+.progress-fill{height:100%;background:var(--verde);border-radius:4px;width:0%;transition:width .1s linear}
+.audio-error{background:#FFF8E1;border:1px solid #FFE082;border-radius:12px;padding:.8rem 1rem;text-align:center;margin-top:.8rem;font-size:.8rem;color:#F9A825;display:none}
+.audio-error span{display:block;font-size:.7rem;color:var(--gris);margin-top:.2rem}
+.audio-error b{color:var(--verde)}
+.transcription-toggle{width:100%;background:none;border:none;border-top:1px solid #eee;padding:1rem 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-family:'Montserrat',sans-serif;font-size:.75rem;font-weight:600;letter-spacing:2px;color:var(--gris)}
+.transcription-toggle .arrow{transition:transform .3s}
+.transcription-toggle.open .arrow{transform:rotate(180deg)}
+.transcription-text{max-height:0;overflow:hidden;transition:max-height .4s ease;font-size:.85rem;line-height:1.8;color:#555}
+.transcription-text.open{max-height:80000px}
+.transcription-inner{padding:.5rem 0 1rem;white-space:pre-line}
+.next-btn{display:flex;align-items:center;justify-content:center;width:100%;background:var(--verde);color:#fff;border:none;padding:1.1rem;border-radius:var(--radius);font-family:'Montserrat',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:2px;cursor:pointer;margin-top:.5rem;transition:background .2s;gap:.5rem}
+.next-btn:active{background:var(--verde-oscuro)}
+
+/* END SCREEN */
+#endscreen{background:linear-gradient(160deg,#0a6e60,#0C7B6B 40%,#10957f);color:#fff;align-items:center;justify-content:center;text-align:center;padding:2rem;position:relative}
+#endscreen::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 10px,rgba(255,255,255,.03) 10px,rgba(255,255,255,.03) 20px);pointer-events:none}
+#endscreen>div{position:relative;z-index:1}
+#endscreen h2{font-family:'Elysian','Cormorant Garamond',serif;font-size:1.8rem;margin-bottom:1rem;font-weight:400}
+#endscreen p{opacity:.8;line-height:1.7;margin-bottom:2rem;max-width:320px}
+.restart-btn{background:#fff;color:var(--verde);border:none;padding:1rem 2.5rem;border-radius:50px;font-family:'Montserrat',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:2px;cursor:pointer}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{animation:fadeIn .4s ease both}
+.end-logo{width:200px;height:auto;margin-bottom:1.5rem;filter:brightness(0) invert(1)}
+
+/* OFFLINE DOWNLOAD OVERLAY */
+.download-overlay{position:fixed;inset:0;background:linear-gradient(160deg,#0a6e60,#0C7B6B 40%,#10957f);color:#fff;z-index:9999;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem}
+.download-overlay.show{display:flex}
+.download-overlay::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 10px,rgba(255,255,255,.03) 10px,rgba(255,255,255,.03) 20px);pointer-events:none}
+.download-overlay > *{position:relative;z-index:1}
+.download-spinner{width:48px;height:48px;border:3px solid rgba(255,255,255,.2);border-top-color:#fff;border-radius:50%;animation:spinDL 1s linear infinite;margin-bottom:1.5rem}
+@keyframes spinDL{to{transform:rotate(360deg)}}
+.download-overlay h3{font-family:'Elysian','Cormorant Garamond',serif;font-size:1.5rem;margin-bottom:.8rem;font-weight:400;letter-spacing:1px}
+.download-overlay p{opacity:.85;font-size:.82rem;line-height:1.6;margin-bottom:2rem;max-width:300px}
+.download-progress-bar{width:100%;max-width:280px;height:6px;background:rgba(255,255,255,.2);border-radius:6px;overflow:hidden;margin-bottom:.8rem}
+.download-progress-fill{height:100%;background:#fff;width:0%;transition:width .3s ease;border-radius:6px}
+.download-status{font-size:.75rem;opacity:.8;letter-spacing:1.5px;font-variant-numeric:tabular-nums;font-weight:500}
+.offline-ready{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.18);padding:.45rem 1rem;border-radius:24px;font-size:.7rem;letter-spacing:2px;margin-top:1rem;font-weight:600}
+.offline-ready::before{content:'';width:8px;height:8px;background:#4ade80;border-radius:50%;box-shadow:0 0 8px #4ade80}
+</style>
+</head>
+<body>
+
+<div id="welcome" class="screen active">
+  <img src="img/logo-santpatrici.png" alt="Sant Patrici" class="welcome-logo">
+  <p class="subtitle" id="welcomeSub">EXPERIENCIA INMERSIVA</p>
+  <div class="lang-selector" id="langSelector"></div>
+  <button class="start-btn" id="startBtn"></button>
+</div>
+
+<div id="stoplist" class="screen">
+  <div class="list-header">
+    <div class="header-top">
+      <button class="header-lang" id="changeLangBtn"></button>
+      <img src="img/logo-santpatrici.png" alt="Sant Patrici" class="list-logo">
+    </div>
+    <p class="sub" id="listSub"></p>
+  </div>
+  <div class="stops-container" id="stopsContainer"></div>
+</div>
+
+<div id="detail" class="screen">
+  <div class="detail-header">
+    <div class="detail-top">
+      <button class="back-btn" id="backBtn">←</button>
+      <img src="img/logo-santpatrici.png" alt="Sant Patrici" class="detail-logo">
+      <span style="width:40px"></span>
+    </div>
+    <div class="num" id="detailNum"></div>
+    <p class="cat" id="detailCat"></p>
+    <h2 id="detailTitle"></h2>
+  </div>
+  <div class="detail-body">
+    <div class="player-card">
+      <div class="player-controls">
+        <button class="ctrl-btn" id="rewindBtn" title="-10s">↺</button>
+        <button class="play-btn" id="playBtn">▶</button>
+        <button class="ctrl-btn speed-btn" id="speedBtn">1x</button>
+      </div>
+      <div class="progress-wrap">
+        <span class="progress-time" id="currentTime">0:00</span>
+        <div class="progress-bar" id="progressBar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="progress-time" id="totalTime">0:00</span>
+      </div>
+      <div class="audio-error" id="audioError">
+        <span id="audioErrorMsg"></span>
+      </div>
+    </div>
+    <button class="transcription-toggle" id="transToggle">
+      <span id="transLabel"></span>
+      <span class="arrow">▼</span>
+    </button>
+    <div class="transcription-text" id="transText">
+      <div class="transcription-inner" id="transInner"></div>
+    </div>
+    <button class="next-btn" id="nextBtn"></button>
+  </div>
+</div>
+
+<div id="endscreen" class="screen">
+  <div>
+    <img src="img/logo-santpatrici.png" alt="Sant Patrici" class="end-logo">
+    <h2 id="endTitle"></h2>
+    <p id="endText"></p>
+    <button class="restart-btn" id="restartBtn"></button>
+  </div>
+</div>
+
+<div class="download-overlay" id="downloadOverlay">
+  <div class="download-spinner"></div>
+  <h3 id="downloadTitle">Preparando contenido sin conexión</h3>
+  <p id="downloadDesc">Descargando los audios para que puedas usar la audioguía sin internet. Solo se hace una vez.</p>
+  <div class="download-progress-bar">
+    <div class="download-progress-fill" id="downloadFill"></div>
+  </div>
+  <div class="download-status" id="downloadStatus">0 / 36</div>
+</div>
+
+<audio id="audioEl" preload="auto"></audio>
+
+<script>
+const LANGS = ['es','cat','en','fr','de','it'];
+const LANG_LABELS = {es:'ES',cat:'CAT',en:'EN',fr:'FR',de:'DE',it:'IT'};
+
+const UI = {
+  es:{subtitle:'EXPERIENCIA SENSORIAL',start:'COMENZAR VISITA',readTrans:'LEER TRANSCRIPCIÓN',next:'SIGUIENTE',errAudio:'Audio no encontrado.',errSub:'Añade el archivo MP3 en la carpeta',endTitle:'Gracias por su visita',endText:'Esperamos que haya disfrutado del recorrido por Sant Patrici. Llévese consigo el aroma de los Quesos, el sabor del vino y la calma de esta tierra.',restart:'VOLVER AL INICIO',changeLang:'IDIOMA'},
+  cat:{subtitle:'EXPERIÈNCIA SENSORIAL',start:'COMENÇAR VISITA',readTrans:'LLEGIR TRANSCRIPCIÓ',next:'SEGÜENT',errAudio:'Àudio no trobat.',errSub:'Afegiu el fitxer MP3 a la carpeta',endTitle:'Gràcies per la vostra visita',endText:'Esperem que hàgiu gaudit del recorregut per Sant Patrici. Emporteu-vos l\'aroma dels formatges, el gust del vi i la calma d\'aquesta terra.',restart:'TORNAR A L\'INICI',changeLang:'IDIOMA'},
+  en:{subtitle:'SENSORY EXPERIENCE',start:'START TOUR',readTrans:'READ TRANSCRIPTION',next:'NEXT',errAudio:'Audio not found.',errSub:'Add the MP3 file in the folder',endTitle:'Thank you for your visit',endText:'We hope you enjoyed the tour of Sant Patrici. Take the aroma of the cheeses with you, the taste of the wine and the calm of this land.',restart:'BACK TO START',changeLang:'LANGUAGE'},
+  fr:{subtitle:'EXPÉRIENCE SENSORIELLE',start:'COMMENCER LA VISITE',readTrans:'LIRE LA TRANSCRIPTION',next:'SUIVANT',errAudio:'Audio non trouvé.',errSub:'Ajoutez le fichier MP3 dans le dossier',endTitle:'Merci de votre visite',endText:'Nous espérons que vous avez apprécié la visite de Sant Patrici. Emportez avec vous le parfum des fromages, le goût du vin et le calme de cette terre.',restart:'RETOUR AU DÉBUT',changeLang:'LANGUE'},
+  de:{subtitle:'SINNLICHES ERLEBNIS',start:'TOUR STARTEN',readTrans:'TRANSKRIPTION LESEN',next:'WEITER',errAudio:'Audio nicht gefunden.',errSub:'Fügen Sie die MP3-Datei im Ordner hinzu',endTitle:'Vielen Dank für Ihren Besuch',endText:'Wir hoffen, Sie haben die Tour durch Sant Patrici genossen. Nehmen Sie den Duft der Käse mit, den Geschmack des Weins und die Ruhe dieses Landes mit.',restart:'ZURÜCK ZUM ANFANG',changeLang:'SPRACHE'},
+  it:{subtitle:'ESPERIENZA SENSORIALE',start:'INIZIARE VISITA',readTrans:'LEGGERE TRASCRIZIONE',next:'SEGUENTE',errAudio:'Audio non trovato.',errSub:'Aggiungi il file MP3 nella cartella',endTitle:'Grazie per la vostra visita',endText:'Speriamo che abbiate apprezzato il percorso di Sant Patrici. Portatevi con voi il profumo dei formaggi, il sapore del vino e la calma di questa terra.',restart:'TORNA ALL\'INIZIO',changeLang:'LINGUA'}
+};
+
+const STOPS = {
+es:[
+{id:'punto-1',num:'1',cat:'EDIFICIO PRINCIPAL',nextLabel:'Jardín de las Esculturas',
+trans:`Deténganse un momento frente a esta fachada. Fíjense en el grosor de estos muros: tienen más de un metro de piedra de marés, la misma que se colocó aquí en 1918. Y miren las proporciones: la planta cuadrada, la simetría, esa escalinata de entrada. Esto no es una casa de campo menorquina. Quien la mandó construir quiso una villa al estilo italiano, como las que había visto en sus viajes. Parece tranquila, ¿verdad? Piedra clara, buganvillas, esa luz de Menorca que lo acaricia todo. Pero esta casa guarda un secreto. Porque no la encargó un noble ni la levantó para una familia. Esta casa la construyó un amor prohibido.
+
+Para entender esta historia hay que viajar primero al Madrid de principios del siglo XX. Imaginen a Fernando Vives: nacido en Mahón en 1867, hijo de la alta burguesía menorquina, pero afincado en la capital, donde había levantado un pequeño imperio. Era dueño de "La Mahonesa", unas pastelerías célebres que llevaban los dulces de Menorca a los salones de Madrid. Coleccionista de antigüedades, apasionado del arte árabe. Su propio hermano, Antonio, llegó a ser uno de los numismáticos más importantes de España, declarado Hijo Ilustre de Mahón. Los Vives eran gente de peso. Y Fernando estaba casado con Francisca Segura —Paca, como la llamaban todos—, una mujer que venía del mundo del espectáculo y la zarzuela.
+
+Pero Madrid le pesaba. Fernando echaba de menos la isla, la calma, el olor a campo. Y en 1917 compró esta finca buscando un refugio donde respirar lejos del ruido de la capital. El problema fue que a Paca, acostumbrada a la vida madrileña, aquella tranquilidad menorquina no le interesaba lo más mínimo. Fernando venía solo. Y como en aquella época un hombre no se hacía la casa, contrató a una joven para que le ayudara.
+
+Se llamaba Virginia López Álvarez, aunque todo el mundo acabaría conociéndola como Xini. Había llegado de Valladolid, hija de una familia humilde y enorme —su madre tuvo veinte hijos, de los que sobrevivieron dieciocho—. Xini ya trabajaba para Fernando en Madrid, en la pastelería. Ahora la trajo a Menorca para encargarse de la casa.
+
+Lo que pasó después era quizá inevitable. Fernando, cada vez, venía más. Se quedaba más tiempo. Hasta que dejó de irse. Se había enamorado de Xini. Paca, al enterarse, abandonó la finca y se marchó a vivir a Mahón. Y esta casa, la que ustedes tienen delante, se convirtió en el hogar de Fernando y Xini.
+
+Él la llenó de todo lo que ella merecía: estatuas de mármol de las cuatro estaciones en el jardín, cortinas de terciopelo rojo, una cama de barras doradas con sábanas de seda. Fernando, pintor aficionado, la retrataba en el porche mientras la brisa entraba por esas mismas ventanas que ustedes están viendo ahora. Para que se hagan una idea de quién era Xini: cuentan que caminaba desde esta finca hasta el pueblo con una bandeja de pastissets equilibrada sobre la cabeza, erguida como una reina, con sus joyas puestas y sus tacones —sí, tacones en un camino de tierra—. En Ferreries la llamaban la Gilda, como la actriz de cine. Era ese tipo de mujer.
+
+Vivieron aquí su edad dorada. Aislados, sí. Pero libres.
+
+Hasta que Fernando murió, en enero de 1941. Tenía 73 años.
+
+Y entonces, el silencio. Imaginen esta casa sin su voz, sin sus fiestas, sin el olor de los dulces que horneaba. Tres meses antes de morir, sabiendo lo que venía, Fernando había hecho lo único que podía: partir su vida en dos. La casa y el jardín se los cedió a Xini, en vida. Todo lo demás —las pastelerías, las propiedades de Mahón, el dinero— fue para Paca, su esposa legítima.
+
+De la noche a la mañana, Xini se quedó con las paredes, pero sin nada dentro. Despidió al jardinero. Compró gallinas, cerdos, un par de vacas lecheras. Y donde antes había mármol y música, empezaron a aparecer animales por todas partes. Las vacas se rascaban contra las estatuas de las cuatro estaciones. Los cerdos dormían donde antes se bailaba. Xini aprendió a ordeñar, a segar, a hacer queso —un queso blanco y salado que vendía en las tiendas de Ferreries—. La pobreza la empujó a robar hortalizas de las fincas vecinas para sobrevivir. Pero jamás dejó de caminar erguida. Y siempre con tacones: al final, con las manos destrozadas por el trabajo, ya no podía calzárselos sola. Caminaba descalza hasta casa de su amiga Rafela, llevando los zapatos en una bolsa, y le pedía que la ayudara a ponérselos. Siempre fue con tacón.
+
+Veinticinco años resistió aquí sola. Sin rendirse. Sin marcharse. Como si irse fuera traicionar la memoria de Fernando.
+
+Murió en octubre de 1966, a los 69 años. La encontraron sus amigas en la cocina, sentada en una silla, con la cabeza sobre la mesa. En su tumba, en el cementerio de Mahón, no hay ninguna lápida que recuerde su nombre.
+
+Sus hermanos llegaron de la península, vendieron lo poco que valía y quemaron el resto. Literalmente. Apilaron colchones, retratos, cuadros, cartas, alfombras, muebles —toda una vida— en el patio, y les prendieron fuego. Ceniza y silencio cerraron la historia de Fernando y Xini.
+
+Pero la tierra recuerda.
+
+Con los años, esta finca fue cambiando de manos hasta que alguien vio en ella lo que Fernando vio en 1917: no un negocio, sino una posibilidad. Lo que hoy ven a su alrededor —el hotel, la quesería, la bodega, los viñedos— es un acto de resurrección. Es la prueba de que un lugar que conoció el amor, la decadencia y el abandono puede renacer y dar frutos. Frutos que hoy, literalmente, ustedes van a poder saborear.
+
+Caminen ahora hacia la izquierda, donde verán la señalización del punto número dos. Les espera un jardín que habla en silencio.`},
+
+{id:'punto-2',num:'2',cat:'JARDÍN DE LAS ESCULTURAS',title:'Diez voces en la espiral',nextLabel:'Las Esculturas una a una',
+trans:`Acaban de escuchar una historia de fuego. Los hermanos de Xini quemaron todo lo que había en esta finca: los cuadros, las cartas, los muebles, la memoria. Y durante años, aquí no hubo nada. Solo tierra callada.
+
+Lo que tienen ahora delante es la respuesta.
+
+Antes de mirar las esculturas, les pido que miren el suelo. Fíjense en la forma del camino que van a recorrer. ¿La ven? Es una espiral. No es decoración: es una decisión. Este jardín, que ocupa más de diez mil metros cuadrados, fue diseñado por el paisajista Josep Bosch Espelta, discípulo del gran Nicolau Maria Rubió i Tudurí. Y Bosch eligió la espiral porque es la forma que adopta la vida. Está en las galaxias, en las conchas de los caracoles, en la doble hélice del ADN. Si el trazado les recuerda a algo, probablemente sea al Museo Guggenheim de Nueva York: el diseño de este jardín está inspirado directamente en la rampa helicoidal de Frank Lloyd Wright. Ustedes, al caminar por este sendero, van a recorrer esa misma idea: el paso del ser humano por la Tierra.
+
+Lo que ocurrió aquí para llenarlo de voces fue extraordinario. En mayo de 2003, Menorca cumplía diez años como Reserva de la Biosfera, y para celebrarlo se organizó el Primer Simposio Internacional Hort Sant Patrici. Durante veinticinco días, catorce artistas de todo el mundo —una paraguaya, un italiano, una coreana, un egipcio, un rumano, un haitiano afincado en Bélgica...— convivieron en esta finca. Comieron juntos, discutieron juntos, trabajaron la piedra juntos. Y de esa convivencia nacieron diez esculturas talladas en mármol de Carrara. Diez respuestas distintas a una misma pregunta: ¿cuál es la relación del ser humano con la naturaleza?
+
+Mientras pasean, irán encontrándolas. Verán la fuente de Nélida Mendoza, la artista paraguaya, que usó el agua como materia viva: el agua cae sobre la piedra y la va moldeando lentamente, igual que el tiempo moldea la Tierra. Es la única pieza que no está aquí en el jardín; la encontrarán junto al lago, porque su mensaje necesitaba otro escenario.
+
+Encontrarán la Balanza de Giacomo Santini, un jovencísimo escultor italiano que quiso recordarnos que el equilibrio entre el hombre y la naturaleza es frágil. Las manos que verán en la pieza son reales: son moldes de las manos de niños que vinieron durante el simposio.
+
+Y verán la Tierra de George Dan Istrate, el escultor rumano: una esfera perfecta partida por un corte limpio. Es la intervención del hombre. Si no cambiamos de rumbo, la fractura será irreversible.
+
+Así, escultura a escultura, este jardín les irá hablando. Escúchenlo. Cada pieza es una carta de amor —o de advertencia— a la isla que nos acoge.
+
+Tómense su tiempo. Cuando estén listos, sigan la espiral hacia el punto tres, donde la memoria de esta tierra se hace líquida. Y si desean conocer cada escultura en detalle, quédense: vamos a recorrer las diez voces de este jardín, una a una.`},
+
+{id:'punto-2b',num:'2b',cat:'LAS ESCULTURAS UNA A UNA',nextLabel:'Viñedos',
+trans:`Nélida Mendoza — Paraguay.
+Empezamos por la que no está aquí. La obra de Nélida se encuentra en el lago del hotel, y hay una razón poderosa: su materia prima no es solo la piedra, sino el agua. Nélida utiliza el agua como un elemento vivo que transforma la escultura con el paso del tiempo. El agua va dando forma lentamente a una fuente que representa la Tierra. Es una obra que cambia, que envejece, que respira. Por eso necesitaba estar donde el agua manda.
+
+Giacomo Santini — Italia.
+Giacomo era apenas un joven cuando llegó al simposio, pero su mensaje era el de un sabio. Su «Balanza» nos habla del equilibrio frágil entre la fuerza de la naturaleza y la del hombre. Las manos que ven en la pieza no son inventadas: son moldes reales de las manos de niños que participaron durante aquellos veinticinco días. La inocencia sosteniendo el peso del mundo.
+
+Oliviero Bertolasso — Italia y Alemania.
+El italo-alemán eligió la figura humana para lanzar un mensaje incómodo. Su obra es figurativa y deliberadamente pesimista: nos confronta con el futuro de la naturaleza y con la responsabilidad que tenemos en su conservación. No es una escultura que busque agradar; busca incomodar. Y en eso reside su fuerza.
+
+Shin Myong-Ok — Corea.
+La artista coreana nos lleva al terreno espiritual. Su escultura evoca la imposición de manos, ese gesto universal que según la cultura puede significar curación o destrucción, bendición o condena. Las formas que ven sugieren manos abiertas sobre la naturaleza. La pregunta que deja en el aire es poderosa: ¿estamos sanando la Tierra o estamos enfermándola?
+
+Tristán Casamajor — Haití, residente en Bélgica.
+Tristán creó un enorme tótem que juega con los elementos y utiliza el sol como protagonista. Es, literalmente, un reloj de sol: la evolución natural de la Tierra marcada por la luz. Si se fijan en las formas del tótem, descubrirán siluetas que recuerdan al cuerpo humano. El tiempo de la naturaleza y el tiempo del hombre, fundiéndose en la misma piedra.
+
+Said Badr — Egipto.
+El egipcio concibió una obra vertical, casi monumental, dedicada a ensalzar la magnitud de la naturaleza en Menorca. La verticalidad no es casual: es la tierra que se yergue, que se alza, que reclama su presencia frente a un ser humano que tiende a mirar solo hacia adelante. Said nos pide que miremos hacia arriba.
+
+George Dan Istrate — Rumanía.
+Esta es una de las esculturas más impactantes del jardín. El joven rumano talló una esfera perfecta —la Tierra— y luego la partió con un corte transversal limpio. Esa incisión es la intervención del hombre: precisa, fría, irreversible si no actuamos a tiempo. La perfección rota. Un aviso tallado en mármol de Carrara.
+
+Toni Capó — Mallorca.
+El mallorquín trabajó por primera vez en mármol para este simposio, y eligió un tema que conoce bien: la fragilidad del ser humano frente a la dureza de la naturaleza. Su escultura figurativa evoca la forma de las rocas abruptas de la cara norte de la isla, esa costa castigada sin piedad por la tramontana. El hombre tallado en la roca, resistiendo el viento. O intentándolo.
+
+Filippo Tincolini — Italia.
+Filippo utiliza el cuerpo humano como vehículo conceptual. Su obra representa un pubis femenino y habla de fertilidad, del origen de toda vida. Es una pieza directa, sin metáforas intermedias: la vida nace del cuerpo, y el cuerpo nace de la tierra. El ciclo cerrado.
+
+Cada una de estas diez piezas fue creada aquí, en esta finca, con mármol de Carrara traído expresamente para el simposio. Los artistas convivieron durante veinticinco días, durmieron aquí, comieron aquí, respiraron este aire. Y eso se nota: estas esculturas no son piezas de museo trasladadas; nacieron de esta tierra y para esta tierra.
+
+Tómense el tiempo que necesiten. Cuando estén listos, sigan la espiral hacia el punto tres.`},
+
+{id:'punto-3',num:'3',cat:'VIÑEDOS',nextLabel:'Quesería',
+trans:`Acaban de recorrer un jardín que hoy es uno de los rincones más íntimos de Sant Patrici.
+Años atrás, en tiempos de Xini y Fernando, el jardín dio vida a fiestas de vendimia, cenas bajo las estrellas, encuentros donde un pescador de Fornells podía sentarse junto a un embajador y nadie preguntaba de dónde venías, solo si querías quedarte.
+Xini y Fernando entendieron algo que muy poca gente entiende: que un lugar solo cobra vida cuando lo llenas de personas. Y que la belleza, si no se comparte, no sirve de nada.
+
+Aquí en los Viñedos, no hay esculturas ni jardines. Solo hileras de viñas bajo el sol. Parece sencillo. Pero estas cepas que ven son sobrevivientes. Y para entender por qué, necesitan conocer una historia que empieza hace más de dos mil años.
+
+Los romanos ya hacían vino en Menorca. Esta isla, batida por la tramontana y acariciada por el Mediterráneo, resultó ser un lugar extraordinario para la vid. Durante siglos, el vino menorquín fue un secreto bien guardado. Hasta que llegaron los británicos.
+
+En el siglo XVIII, Menorca pasó a manos del Imperio Británico, y con ellos llegó una sed insaciable. La Royal Navy necesitaba vino, los comerciantes querían vino, y la isla entera se transformó en un viñedo flotante. El puerto de Mahón exportaba millones de litros. Fue la edad de oro.
+
+Y entonces, el desastre. A finales del siglo XIX, un insecto microscópico llamado filoxera cruzó el Atlántico escondido en unas cepas americanas y arrasó los viñedos de toda Europa. Menorca no se salvó. En pocos años, lo que había tardado siglos en crecer desapareció. Y el silencio se instaló en esta tierra durante más de un siglo.
+
+No fue hasta el año 2000 cuando algunos valientes empezaron a plantar de nuevo. Y en 2002, Sant Patrici decidió sumarse a ese renacimiento. Plantaron entre dos y tres hectáreas de viñedos donde antes solo había campo vacío. En 2005 fundaron formalmente la bodega. Y en 2008 embotellaron su primer vino. Seis años de la cepa a la copa. Así de lenta es la paciencia cuando se hace bien.
+
+Las variedades que ven aquí no fueron elegidas al azar.
+Merlot, Cabernet Sauvignon y Syrah para los tintos.
+Chardonnay, Moscatel y Prensal para los blancos.
+Son uvas que aman las condiciones extremas: el sol brutal del verano menorquín, la tramontana que endurece la piel de la uva y concentra los sabores, y la brisa marina que aporta esa salinidad sutil que luego encontrarán en la copa.
+
+Aquí todo es cuestión de equilibrio. El calor da azúcar, que se traduce en cuerpo y alcohol. El viento y el fresco nocturno conservan la acidez, que da frescura y elegancia. El resultado es un vino que solo puede nacer aquí. Un vino con denominación Vi de la Terra Illa de Menorca.
+
+Miren las cepas un momento. Parecen modestas, casi frágiles. Pero bajo el suelo, sus raíces se extienden metros y metros buscando agua y minerales. Lo que no se ve es lo que importa. Como en tantas cosas.
+
+Caminen hacia el punto cuatro. Vamos a entrar ahora en uno de los lugares más antiguos de esta finca: el lugar donde las manos convierten la leche en historia.`},
+
+{id:'punto-4',num:'4',cat:'QUESERÍA',nextLabel:'Bodega',
+trans:`Están en frente de nuestra quesería, y quiero que se preparen para algo. Si vinieran por la mañana, verían a través de los cristales un ritual que se repite aquí exactamente igual que hace doscientos años. Nuestros maestros queseros moldean cada pieza, una por una, con las manos. Sin moldes industriales. Sin atajos. Solo un paño de algodón —que llamamos «fogasser»—, un cordel —el «lligam»— y la presión de unas manos que saben exactamente cuánta fuerza aplicar.
+
+Ese saber no se aprende en un libro. Se hereda. Se transmite de mano a mano, de gesto a gesto, durante más de treinta años de trayectoria en nuestro caso.
+
+Déjenme explicarles cómo nace un queso en Sant Patrici, paso a paso.
+
+Todo empieza con la leche. Leche fresca de vaca de nuestro entorno, del campo de Menorca. La calidad de esa leche lo determina todo: el pasto que comen las vacas, la brisa marina que impregna los campos, la tierra calcárea de Menorca. Todo eso ya está en la leche antes de que nosotros toquemos nada.
+
+La leche se vierte en grandes cubas y se le añade cuajo natural. En unos cuarenta minutos, la leche se transforma: deja de ser líquida y se convierte en una masa gelatinosa, la cuajada.
+
+Es un momento casi mágico, una metamorfosis silenciosa.
+
+Entonces intervienen las manos. El maestro quesero corta la cuajada con un instrumento llamado lira, en trozos pequeños, para que suelte el suero. Luego recoge esa cuajada y la envuelve en el fogasser, el paño de algodón tradicional. Lo ata con el lligam, el cordel, y comienza el proceso de prensado. En la prensa, expulsa el suero restante, gracias a la presión que se ejerce con un peso de 4,6kg sobre la pieza.
+
+¿Ven ese dibujo en la parte superior del queso, esa especie de grabado en relieve? Le llamamos «mamella». No es decoración: es la huella que deja el paño al atarse sobre la cuajada. Es la firma del método tradicional. Si un queso tiene mamella, pueden estar seguros de que unas manos humanas lo formaron.
+
+Después viene el baño en salmuera. El queso se sumerge en una solución de agua y sal durante horas. La sal penetra lentamente, actúa como conservante natural y empieza a definir el sabor. Y a partir de ahí, el queso entra en la fase más misteriosa: la maduración. En cámaras con temperatura y humedad controladas, el tiempo hace su trabajo. Semanas, meses, a veces más de un año.
+
+El queso Mahón-Menorca tiene Denominación de Origen Protegida, lo que significa que solo puede elaborarse en esta isla, con leche de vaca del campo menorquin, siguiendo un método específico y unas normativas muy estrictas.
+
+Es uno de los quesos más antiguos de España —se han encontrado restos de utensilios queseros en yacimientos prehistóricos de Menorca—. Estamos hablando de un oficio que tiene más de tres mil años.
+
+Y en Sant Patrici, ese oficio se traduce en una familia de quesos con personalidades muy distintas.
+
+Dentro de nuestra gama con Denominación de Origen, encontrarán tres edades. El Semicurado, con más de 3 meses de curación en cámara. Es nuestro queso más versátil y el que mejor representa la esencia de la D.O.P. Después viene el Curado, que ha pasado más tiempo en cámara, con más de 6 meses de curación. Es más firme, más intenso. Finalmente, el Añejo, con más de 1 año de maduración en cámara. Un queso que ha madurado pacientemente hasta desarrollar una profundidad de sabor extraordinaria: Quebradizo y potente.
+
+Nuestro Queso fresco, es elaborado de la misma forma tradicional. Sin embargo, se usa leche pasteurizada, sin añadir aditivos ni conservantes. Es característico por tener un sabor muy suave y un color blanco intenso. Nuestra receta es un bien muy preciado, una receta heredada, que no van a encontrar en ninguna otra finca.
+
+Pero la curiosidad de nuestros queseros no se detiene ahí. También elaboramos una línea gourmet, donde jugamos con hierbas y sabores aromáticos.
+
+En nuestra tienda museo encontrarán utensilios que usaban nuestros queseros de otra época en Sant Patrici. Prensas de madera originales, los moldes, etc. Son objetos humildes, desgastados por el uso, pero son los testigos mudos de un oficio que nos negamos a dejar morir.
+
+Caminen ahora hacia el punto cinco, donde encontraran nuestra bodega.`},
+
+{id:'punto-5',num:'5',cat:'BODEGA',nextLabel:'Tienda Museo',
+trans:`Noten el cambio al entrar aquí. La temperatura baja y la luz se atenúa.
+
+Se encuentran en la bodega de Sant Patrici. Si la quesería era el lugar de las manos, este es el lugar de la paciencia.
+
+Hacer vino es, en el fondo, una negociación con el tiempo. Y esa negociación empieza mucho antes de llegar aquí, en las viñas que acaban de ver.
+
+Todo arranca con la vendimia. Hay un instante preciso —a veces cuestión de días— en el que la uva alcanza el equilibrio perfecto entre azúcar y acidez. Si te adelantas, el vino será delgado y sin cuerpo. Si te retrasas, perderá frescura y ganará un alcohol excesivo. En Menorca, donde el calor del verano acelera la maduración, ese margen es aún más estrecho. Hay que ser rápido y certero. Se recoge a primera hora de la mañana, con el frescor de la noche aún en la piel de la uva, para que llegue a la bodega en las mejores condiciones.
+
+Una vez aquí dentro, la uva comienza su transformación. El primer paso es el despalillado: separar cada grano de la rama, el raspón, porque esa parte leñosa aportaría amargor y astringencia al vino. Se hace con cuidado, sin romper las pepitas, que también podrían dar sabores no deseados.
+
+Después viene el estrujado, un prensado suave que libera el mosto —el jugo— sin machacar las pieles en exceso. En los vinos blancos, utilizamos Prensal, Chardonnay y Moscatel. En el que el mosto se separa rápidamente de las pieles para obtener un zumo limpio y delicado. En los tintos utilizamos Merlot, Cabernet Sauvignon, Syrah. El mosto fermenta en contacto con las pieles durante días, porque es ahí donde están el color, los taninos y gran parte del sabor.
+
+Y aquí es donde Sant Patrici hace algo que nos distingue: fermentamos a temperatura muy baja, alrededor de catorce grados centígrados, bastante menos de lo habitual. ¿Por qué? Porque una fermentación lenta es como una conversación larga: extrae matices que una fermentación rápida nunca descubriría. Las levaduras trabajan despacio, sin estrés, y producen aromas más finos, más complejos. Las notas florales, la fruta elegante, esa sensación de frescura en boca: todo eso necesita tiempo y frío.
+
+Durante la fermentación, el azúcar de la uva se transforma en alcohol y dióxido de carbono. Es un proceso natural, ancestral, que el ser humano descubrió hace miles de años y que en esencia no ha cambiado: la uva quiere convertirse en vino. Nosotros solo la acompañamos.
+
+Terminada la fermentación, viene el reposo. Miren a su alrededor: en esas cubas que ven, el vino duerme durante meses. Pero no es un sueño pasivo. El vino respira, una cantidad minúscula de oxígeno lo va transformando lentamente: suaviza los taninos —esa sensación de sequedad en la boca—, redondea el cuerpo, y deja notas nuevas que la uva sola nunca habría dado.
+
+El enólogo decide cuánto tiempo descansa cada vino, como un director de orquesta que asigna a cada instrumento su momento.
+
+Después, el vino se clarifica y se filtra 2 o 3 veces, con unos filtros muy finos.
+
+Una vez filtrado y clarificado, solo nos falta embotellar, en botella de cristal. Donde el vino, sigue evolucionando en silencio y en oscuridad, afinando sus aromas, integrando sus sabores, hasta que alguien lo descorcha y completa el ciclo.
+
+Todos nuestros vinos llevan el sello «Vi de la Terra Illa de Menorca», la certificación que garantiza que nacieron de estas viñas, bajo este sol y este viento, y que fueron elaborados íntegramente en la isla.
+
+Desde las cepas que han visto fuera hasta la copa que van a degustar en unos minutos, habrán pasado meses. Cada botella de Sant Patrici es tiempo condensado. Tiempo de sol, de viento, de manos, de espera.`},
+
+{id:'punto-6',num:'6',cat:'TIENDA MUSEO',nextLabel:null,
+trans:`Y ahora sí: ha llegado el momento de dejar de escuchar y empezar a saborear. Diríjanse a la nuestra tienda museo, donde les espera un maridaje de nuestros quesos y nuestros vinos. No tengan prisa. Dejen que el vino limpie el paladar, que la grasa del queso abrace la acidez. Busquen los sabores que les he ido describiendo. Porque todo lo que han escuchado hoy —la historia de Fernando y Xini, la espiral del jardín, las vides que sobrevivieron a la filoxera, las manos del quesero, el reposo del vino— todo eso está, de alguna forma, en lo que van a probar.
+
+Disfruten. Este momento es suyo.`}
+],
+
+en:[
+{id:'punto-1',num:'1',cat:'MAIN BUILDING',title:'The house that forbidden love built',nextLabel:'Sculpture Garden',
+trans:`Pause for a moment in front of this façade. Notice the thickness of these walls: more than a metre of marès sandstone, the very same stone laid here back in 1918. And look at the proportions: the square floor plan, the symmetry, that grand entrance staircase. This is no Menorcan country farmhouse. Whoever commissioned it wanted an Italian-style villa, like the ones he'd seen on his travels. It looks peaceful, doesn't it? Pale stone, bougainvillea, that Menorcan light that softens everything it touches. But this house keeps a secret. Because it wasn't commissioned by a nobleman, nor was it built to house a family. This house was built by a forbidden love.
+
+To understand the story, we have to travel first to Madrid at the turn of the twentieth century. Picture Fernando Vives: born in Mahón in 1867, son of the Menorcan upper middle class, but settled in the capital, where he had built up a small empire. He owned "La Mahonesa," a celebrated chain of pastry shops that brought the sweets of Menorca to the salons of Madrid. He was a collector of antiques and passionate about Arab art. His own brother, Antonio, would go on to become one of the most important numismatists in Spain, declared an Illustrious Son of Mahón. The Vives family carried weight. And Fernando was married to Francisca Segura —Paca, as everyone called her— a woman who came from the world of theatre and zarzuela.
+
+But Madrid weighed on him. Fernando missed the island, the calm, the scent of the countryside. And in 1917, he bought this estate looking for a refuge where he could breathe far from the noise of the capital. The problem was that Paca, used to Madrid life, had absolutely no interest in all that Menorcan tranquillity. Fernando came on his own. And since in those days a man didn't look after his own household, he hired a young woman to help him.
+
+Her name was Virginia López Álvarez, though the whole world would come to know her as Xini. She had arrived from Valladolid, the daughter of a humble and enormous family —her mother bore twenty children, eighteen of whom survived. Xini was already working for Fernando in Madrid, at the pastry shop. Now he brought her to Menorca to take charge of the house.
+
+What happened next was perhaps inevitable. Fernando came over more and more often. He stayed longer each time. Until he stopped leaving altogether. He had fallen in love with Xini. When Paca found out, she walked out of the estate and went to live in Mahón. And this house, the one in front of you now, became the home of Fernando and Xini.
+
+He filled it with everything she deserved: marble statues of the four seasons in the garden, red velvet curtains, a bed with gilded bars dressed in silk sheets. Fernando, an amateur painter, would paint her portrait on the porch while the breeze drifted in through those very windows you see now. To give you an idea of who Xini was: they say she would walk from this estate all the way to the village with a tray of pastissets balanced on her head, standing tall as a queen, in all her jewels and her heels —yes, heels on a dirt track. In Ferreries they called her Gilda, like the film star. She was that kind of woman.
+
+They lived their golden age here. Isolated, yes. But free.
+
+Until Fernando died, in January 1941. He was 73.
+
+And then, silence. Imagine this house without his voice, without his parties, without the smell of the pastries he used to bake. Three months before he died, knowing what was coming, Fernando had done the only thing he could: he split his life in two. The house and the garden he signed over to Xini while he was still alive. Everything else —the pastry shops, the properties in Mahón, the money— went to Paca, his lawful wife.
+
+Overnight, Xini was left with the walls, but nothing inside them. She let the gardener go. She bought hens, pigs, a couple of dairy cows. And where once there had been marble and music, animals began to appear everywhere. The cows scratched themselves against the statues of the four seasons. The pigs slept where people used to dance. Xini learned to milk, to mow, to make cheese —a white, salty cheese that she sold to the shops in Ferreries. Poverty drove her to steal vegetables from the neighbouring farms just to survive. But she never once stopped walking tall. And always in heels: in the end, with her hands ruined by work, she could no longer put them on by herself. She would walk barefoot to the house of her friend Rafela, carrying her shoes in a bag, and ask her to help her slip them on. Always in heels.
+
+She held out here alone for twenty-five years. Never giving up. Never leaving. As if walking away would have been a betrayal of Fernando's memory.
+
+She died in October 1966, at the age of 69. Her friends found her in the kitchen, sitting in a chair, her head resting on the table. On her grave, in the cemetery of Mahón, there is no headstone bearing her name.
+
+Her siblings came over from the mainland, sold what little was worth selling, and burned the rest. Literally. They piled up mattresses, portraits, paintings, letters, rugs, furniture —a whole life— in the courtyard, and set fire to it. Ash and silence closed the story of Fernando and Xini.
+
+But the land remembers.
+
+Over the years, this estate passed from hand to hand until someone saw in it what Fernando had seen in 1917: not a business, but a possibility. What you see around you today —the hotel, the cheese dairy, the winery, the vineyards— is an act of resurrection. It is proof that a place that once knew love, decay and abandonment can be reborn and bear fruit. Fruit that today, quite literally, you are about to taste.
+
+Now walk to your left, where you'll find the signpost for stop number two. A garden that speaks in silence awaits you.`},
+
+{id:'punto-2',num:'2',cat:'SCULPTURE GARDEN',title:'Ten voices in the spiral',nextLabel:'The Sculptures One by One',
+trans:`You have just heard a story of fire. Xini's siblings burned everything there was on this estate: the paintings, the letters, the furniture, the memory. And for years, there was nothing here. Just silent earth.
+
+What you see in front of you now is the answer.
+
+Before you look at the sculptures, I'd ask you to look at the ground. Notice the shape of the path you are about to walk. Do you see it? It's a spiral. It isn't decoration: it's a deliberate choice. This garden, which covers more than ten thousand square metres, was designed by the landscape architect Josep Bosch Espelta, a disciple of the great Nicolau Maria Rubió i Tudurí. And Bosch chose the spiral because it is the shape that life itself takes. It is found in galaxies, in the shells of snails, in the double helix of DNA. If the layout reminds you of something, it's probably the Guggenheim Museum in New York: the design of this garden is directly inspired by Frank Lloyd Wright's helical ramp. As you walk along this path, you will be tracing that very same idea: humanity's passage across the Earth.
+
+What took place here to fill this space with voices was something extraordinary. In May 2003, Menorca was celebrating ten years as a Biosphere Reserve, and to mark the occasion the First International Hort Sant Patrici Symposium was organised. For twenty-five days, fourteen artists from all over the world —a Paraguayan woman, an Italian man, a Korean woman, an Egyptian, a Romanian, a Haitian living in Belgium...— lived together on this estate. They ate together, argued together, worked the stone together. And out of that shared life came ten sculptures carved in Carrara marble. Ten different answers to a single question: what is the relationship between human beings and nature?
+
+As you wander around, you will come across them one by one. You will see the fountain by Nélida Mendoza, the Paraguayan artist, who used water as a living material: water falls onto stone and slowly shapes it, just as time shapes the Earth. It is the only piece that is not here in the garden; you'll find it beside the lake, because its message needed a different setting.
+
+You will find the Balance by Giacomo Santini, a very young Italian sculptor who wanted to remind us that the balance between humankind and nature is fragile. The hands you will see on the piece are real: they are casts taken from the hands of children who came during the symposium.
+
+And you will see The Earth by George Dan Istrate, the Romanian sculptor: a perfect sphere cut cleanly in two. That cut is the intervention of man. If we don't change course, the fracture will be irreversible.
+
+And so, sculpture by sculpture, this garden will speak to you. Listen to it. Each piece is a love letter —or a warning— to the island that welcomes us.
+
+Take your time. When you're ready, follow the spiral towards stop three, where the memory of this land turns to liquid. And if you'd like to get to know each sculpture in detail, stay with me: we're going to walk through the ten voices of this garden, one by one.`},
+
+{id:'punto-2b',num:'2b',cat:'THE SCULPTURES ONE BY ONE',title:'Marble with a name',nextLabel:'The Vineyards',
+trans:`Nélida Mendoza — Paraguay.
+We begin with the one that isn't here. Nélida's work stands by the hotel's lake, and there is a powerful reason for that: her raw material is not only stone, but water. Nélida uses water as a living element that transforms the sculpture as time passes. The water slowly shapes a fountain representing the Earth. It is a work that changes, that ages, that breathes. That's why it needed to be where the water is in charge.
+
+Giacomo Santini — Italy.
+Giacomo was barely more than a boy when he arrived at the symposium, but his message was that of a wise man. His "Balance" speaks to us of the fragile equilibrium between the force of nature and that of humankind. The hands you see in the piece are not invented: they are real casts of the hands of children who took part during those twenty-five days. Innocence holding up the weight of the world.
+
+Oliviero Bertolasso — Italy and Germany.
+The Italian-German artist chose the human figure to deliver an uncomfortable message. His work is figurative and deliberately pessimistic: it confronts us with the future of nature and with the responsibility we bear for its preservation. It is not a sculpture that tries to please; it sets out to unsettle. And that is where its strength lies.
+
+Shin Myong-Ok — Korea.
+The Korean artist takes us into spiritual territory. Her sculpture evokes the laying on of hands, that universal gesture which, depending on the culture, can mean healing or destruction, blessing or curse. The forms you see suggest open hands hovering over nature. The question she leaves hanging in the air is a powerful one: are we healing the Earth, or are we making it sick?
+
+Tristán Casamajor — Haiti, based in Belgium.
+Tristán created an enormous totem that plays with the elements and puts the sun centre stage. It is, quite literally, a sundial: the natural evolution of the Earth marked by light. If you look closely at the shapes of the totem, you'll discover silhouettes that recall the human body. The time of nature and the time of man, melting together in the same stone.
+
+Said Badr — Egypt.
+The Egyptian artist conceived a vertical, almost monumental, work devoted to celebrating the magnitude of nature in Menorca. The verticality is no accident: it is the earth rising up, standing tall, asserting itself in the face of a human being who tends to look only straight ahead. Said asks us to look upwards.
+
+George Dan Istrate — Romania.
+This is one of the most striking sculptures in the garden. The young Romanian carved a perfect sphere —the Earth— and then split it with a clean, transverse cut. That incision is the intervention of man: precise, cold, irreversible if we don't act in time. Perfection broken. A warning carved in Carrara marble.
+
+Toni Capó — Mallorca.
+The Mallorcan artist worked in marble for the first time at this symposium, and he chose a subject he knows well: the fragility of human beings in the face of the harshness of nature. His figurative sculpture evokes the shape of the rugged rocks on the island's northern coast, that shoreline mercilessly battered by the tramontana wind. Man carved out of the rock, standing up to the wind. Or trying to.
+
+Filippo Tincolini — Italy.
+Filippo uses the human body as a conceptual vehicle. His work depicts a female pubis and speaks of fertility, of the origin of all life. It is a direct piece, with no metaphors getting in the way: life is born of the body, and the body is born of the earth. The cycle is complete.
+
+Every one of these ten pieces was created here, on this estate, with Carrara marble brought over especially for the symposium. The artists lived together for twenty-five days, slept here, ate here, breathed this air. And it shows: these sculptures are not museum pieces that have been relocated; they were born of this land and for this land.
+
+Take as much time as you need. When you're ready, follow the spiral towards stop three.`},
+
+{id:'punto-3',num:'3',cat:'THE VINEYARDS',title:'Vines that survived the silence',nextLabel:'Cheese Dairy',
+trans:`You have just walked through a garden that is today one of the most intimate corners of Sant Patrici.
+Years ago, in the days of Xini and Fernando, this garden was the stage for harvest celebrations, dinners under the stars, gatherings where a fisherman from Fornells could sit next to an ambassador and no one asked where you came from, only whether you wanted to stay.
+Xini and Fernando understood something that very few people understand: that a place only truly comes alive when you fill it with people. And that beauty, if it isn't shared, is no use to anyone.
+
+Here in the vineyards, there are no sculptures and no gardens. Just rows of vines under the sun. It looks simple. But these vines you see are survivors. And to understand why, you need to hear a story that begins more than two thousand years ago.
+
+The Romans were already making wine in Menorca. This island, battered by the tramontana and caressed by the Mediterranean, turned out to be an extraordinary place for the vine. For centuries, Menorcan wine was a well-kept secret. Until the British arrived.
+
+In the eighteenth century, Menorca passed into the hands of the British Empire, and with them came an insatiable thirst. The Royal Navy needed wine, the merchants wanted wine, and the whole island turned into a floating vineyard. The port of Mahón was exporting millions of litres. It was the golden age.
+
+And then, disaster. In the late nineteenth century, a microscopic insect called phylloxera crossed the Atlantic hidden on some American vines and laid waste to the vineyards of all Europe. Menorca was not spared. In just a few years, what had taken centuries to grow disappeared. And silence settled over this land for more than a hundred years.
+
+It wasn't until the year 2000 that a few brave souls began to plant once again. And in 2002, Sant Patrici decided to join that rebirth. They planted between two and three hectares of vineyards where there had only been empty fields. In 2005 they formally founded the winery. And in 2008 they bottled their first wine. Six years from vine to glass. That's how slow patience is when it's done right.
+
+The varieties you see here weren't chosen at random.
+Merlot, Cabernet Sauvignon and Syrah for the reds.
+Chardonnay, Moscatel and Prensal for the whites.
+These are grapes that thrive in extreme conditions: the brutal sun of the Menorcan summer, the tramontana wind that toughens the skin of the grape and concentrates its flavours, and the sea breeze that lends that subtle salinity you'll later find in the glass.
+
+Here, everything is a matter of balance. The heat brings sugar, which translates into body and alcohol. The wind and the cool of the night preserve the acidity, which brings freshness and elegance. The result is a wine that could only be born here. A wine bearing the Vi de la Terra Illa de Menorca designation.
+
+Take a moment to look at the vines. They seem modest, almost fragile. But beneath the soil, their roots stretch out metre after metre in search of water and minerals. What you cannot see is what matters. As in so many things.
+
+Walk on towards stop four. We are now going to step into one of the oldest places on this estate: the place where human hands turn milk into history.`},
+
+{id:'punto-4',num:'4',cat:'CHEESE DAIRY',title:'Where hands shape time',nextLabel:'Winery',
+trans:`You are standing in front of our cheese dairy, and I want you to brace yourselves for something. If you came by in the morning, through the glass you would see a ritual that is repeated here in exactly the same way as it was two hundred years ago. Our master cheesemakers shape each piece, one by one, by hand. No industrial moulds. No shortcuts. Just a cotton cloth —which we call the "fogasser"—, a cord —the "lligam"— and the pressure of hands that know exactly how much force to apply.
+
+That knowledge isn't learned from a book. It's inherited. It's passed down hand to hand, gesture to gesture, over more than thirty years of experience in our case.
+
+Let me walk you through how a cheese is born at Sant Patrici, step by step.
+
+It all begins with the milk. Fresh cow's milk from our local surroundings, from the Menorcan countryside.
+The quality of that milk determines everything: the pasture the cows graze on, the sea breeze that soaks the fields, the limestone soil of Menorca. All of that is already in the milk before we lay a finger on anything.
+
+The milk is poured into large vats and natural rennet is added. In about forty minutes, the milk transforms: it stops being liquid and becomes a gelatinous mass, the curd.
+
+It is an almost magical moment, a silent metamorphosis.
+
+Then the hands step in. The master cheesemaker cuts the curd with an instrument called a lyre, into small pieces, so that it releases the whey. He then gathers up that curd and wraps it in the fogasser, the traditional cotton cloth. He ties it with the lligam, the cord, and the pressing begins. In the press, the remaining whey is squeezed out under the weight of 4.6 kg applied to each piece.
+
+Do you see that pattern on the top of the cheese, that kind of embossed imprint? We call it the "mamella." It isn't decoration: it's the mark left by the cloth as it's tied around the curd. It is the signature of the traditional method. If a cheese has a mamella, you can be sure that human hands shaped it.
+
+Next comes the brine bath. The cheese is submerged in a solution of water and salt for several hours. The salt slowly penetrates, acting as a natural preservative and beginning to shape the flavour. And from that point on, the cheese enters its most mysterious phase: maturing. In chambers with controlled temperature and humidity, time does its work. Weeks, months, sometimes over a year.
+
+Mahón-Menorca cheese has a Protected Designation of Origin, which means it can only be made on this island, with milk from cows of the Menorcan countryside, following a specific method and very strict regulations.
+
+It is one of the oldest cheeses in Spain —remains of cheesemaking tools have been found at prehistoric sites on Menorca. We are talking about a craft that is more than three thousand years old.
+
+And at Sant Patrici, that craft translates into a family of cheeses with very different personalities.
+
+Within our D.O.P. range, you'll find three ages. The Semi-cured, aged for more than 3 months in the chamber. It is our most versatile cheese and the one that best represents the essence of the D.O.P.
+Then comes the Cured, which has spent longer in the chamber, more than 6 months of ageing. It is firmer, more intense.
+And finally, the Aged, matured for more than a year in the chamber. A cheese that has ripened patiently until it has developed an extraordinary depth of flavour: crumbly and powerful.
+
+Our Fresh cheese is made in the same traditional way. However, we use pasteurised milk, without adding any additives or preservatives. It is characterised by a very mild flavour and a deep white colour.
+Our recipe is a treasured possession, an inherited recipe that you won't find on any other estate.
+
+But our cheesemakers' curiosity doesn't stop there. We also produce a gourmet line, where we play with herbs and aromatic flavours.
+
+In our shop-museum you'll find utensils used by the cheesemakers of another era at Sant Patrici. Original wooden presses, moulds, and so on.
+They are humble objects, worn down by use, but they are the silent witnesses of a craft we refuse to let die.
+
+Now walk on towards stop five, where you'll find our winery.`},
+
+{id:'punto-5',num:'5',cat:'WINERY',title:'Where silence creates',nextLabel:'Museum Shop',
+trans:`Notice the change as you step inside. The temperature drops and the light softens.
+
+You are in the Sant Patrici winery.
+If the cheese dairy was the place of hands, this is the place of patience.
+
+Making wine is, essentially, a negotiation with time. And that negotiation begins long before you get here, out in the vineyards you have just seen.
+
+It all starts with the harvest. There is a precise moment —sometimes a matter of days— when the grape reaches the perfect balance between sugar and acidity. If you pick too early, the wine will be thin and bodyless. If you leave it too late, it will lose freshness and gain excess alcohol. In Menorca, where the summer heat speeds up ripening, that window is even narrower. You have to be quick and precise. Harvesting is done first thing in the morning, with the coolness of the night still on the skin of the grape, so that it reaches the winery in the best possible condition.
+
+Once inside, the grape begins its transformation. The first step is destemming: separating each berry from the stem, because that woody part would bring bitterness and astringency to the wine. It is done carefully, without breaking the pips, which could also give off unwanted flavours.
+
+Next comes the crushing, a gentle pressing that releases the must —the juice— without overly crushing the skins.
+For our white wines, we use Prensal, Chardonnay and Moscatel. In this case, the must is quickly separated from the skins to obtain a clean, delicate juice.
+For the reds we use Merlot, Cabernet Sauvignon and Syrah. The must ferments in contact with the skins for several days, because that is where the colour, the tannins and much of the flavour lie.
+
+And here is where Sant Patrici does something that sets us apart: we ferment at a very low temperature, around fourteen degrees Celsius, considerably below the norm. Why? Because a slow fermentation is like a long conversation: it draws out nuances that a quick fermentation would never uncover. The yeasts work slowly, without stress, and produce finer, more complex aromas. The floral notes, the elegant fruit, that sense of freshness on the palate: all of that takes time and cold.
+
+During fermentation, the sugar in the grape is transformed into alcohol and carbon dioxide. It is a natural, ancestral process that human beings discovered thousands of years ago and which, in essence, has never changed: the grape wants to become wine. We simply accompany it on the way.
+
+Once fermentation is over, the resting begins. Look around you: in those vats you can see, the wine sleeps for months. But it is not a passive sleep. The wine breathes; a tiny amount of oxygen slowly transforms it, softening the tannins —that sensation of dryness on the palate—, rounding out the body, and leaving new notes that the grape alone would never have given.
+
+The oenologist decides how long each wine rests, like a conductor giving each instrument its moment.
+
+After that, the wine is clarified and filtered 2 or 3 times, through very fine filters.
+
+Once filtered and clarified, all that's left is to bottle it in glass. There, the wine goes on evolving in silence and in darkness, refining its aromas, integrating its flavours, until someone pulls the cork and completes the cycle.
+
+All of our wines carry the "Vi de la Terra Illa de Menorca" seal, the certification that guarantees they were born of these vines, under this sun and this wind, and were produced entirely on the island.
+
+From the vines you saw outside to the glass you are about to taste in a few minutes, months will have passed. Every bottle of Sant Patrici is time condensed. Time of sun, of wind, of hands, of waiting.`},
+
+{id:'punto-6',num:'6',cat:'MUSEUM SHOP',title:'The moment to taste',nextLabel:null,
+trans:`And now at last: the time has come to stop listening and start tasting. Make your way to our shop-museum, where a pairing of our cheeses and our wines awaits you. Don't rush. Let the wine cleanse the palate, let the fat of the cheese embrace the acidity. Look for the flavours I've been describing. Because everything you've heard today —the story of Fernando and Xini, the spiral of the garden, the vines that survived phylloxera, the hands of the cheesemaker, the resting of the wine— all of it is, in some way, in what you are about to taste.
+
+Enjoy. This moment is yours.`}
+],
+
+cat:[
+{id:'punto-1',num:'1',cat:'EDIFICI PRINCIPAL',title:'La casa que va construir l\'amor prohibit',nextLabel:'Jardí de les Escultures',
+trans:`Atureu-vos un moment davant d'aquesta façana. Fixeu-vos en el gruix d'aquests murs: tenen més d'un metre de pedra de marès, la mateixa que es va col·locar aquí el 1918. I mireu-ne les proporcions: la planta quadrada, la simetria, aquella escalinata d'entrada. Això no és una casa de camp menorquina. Qui la va manar construir volia una vila a l'estil italià, com les que havia vist en els seus viatges. Sembla tranquil·la, oi? Pedra clara, buguenvíl·lees, aquella llum de Menorca que ho acarona tot. Però aquesta casa guarda un secret. Perquè no la va encarregar cap noble ni la van aixecar per a una família. Aquesta casa la va construir un amor prohibit.
+
+Per entendre aquesta història cal viatjar primer al Madrid de principis del segle XX. Imagineu-vos en Fernando Vives: nascut a Maó el 1867, fill de l'alta burgesia menorquina, però establert a la capital, on havia aixecat un petit imperi. Era propietari de "La Mahonesa", unes pastisseries cèlebres que portaven els dolços de Menorca als salons de Madrid. Col·leccionista d'antiguitats, apassionat de l'art àrab. El seu propi germà, l'Antonio, va arribar a ser un dels numismàtics més importants d'Espanya, declarat Fill Il·lustre de Maó. Els Vives eren gent de pes. I en Fernando estava casat amb la Francisca Segura —la Paca, com tothom l'anomenava—, una dona que venia del món de l'espectacle i la sarsuela.
+
+Però Madrid li pesava. En Fernando enyorava l'illa, la calma, la flaire del camp. I el 1917 va comprar aquesta finca buscant un refugi on respirar lluny del soroll de la capital. El problema va ser que a la Paca, acostumada a la vida madrilenya, aquella tranquil·litat menorquina no l'interessava gens ni mica. En Fernando venia sol. I com que en aquella època un home no es feia la casa, va contractar una jove perquè l'ajudés.
+
+Es deia Virginia López Álvarez, tot i que tothom acabaria coneixent-la com a Xini. Havia arribat de Valladolid, filla d'una família humil i enorme —la seva mare va tenir vint fills, dels quals en van sobreviure divuit—. La Xini ja treballava per a en Fernando a Madrid, a la pastisseria. Ara la va portar a Menorca perquè s'encarregués de la casa.
+
+El que va passar després era potser inevitable. En Fernando, cada vegada, venia més. S'hi quedava més temps. Fins que va deixar de marxar. S'havia enamorat de la Xini. La Paca, en assabentar-se'n, va abandonar la finca i se'n va anar a viure a Maó. I aquesta casa, la que teniu davant, es va convertir en la llar d'en Fernando i la Xini.
+
+Ell la va omplir de tot allò que ella mereixia: estàtues de marbre de les quatre estacions al jardí, cortines de vellut vermell, un llit de barres daurades amb llençols de seda. En Fernando, pintor aficionat, la retratava al porxo mentre la brisa entrava per aquestes mateixes finestres que ara esteu veient. Perquè us feu una idea de qui era la Xini: expliquen que caminava des d'aquesta finca fins al poble amb una safata de pastissets ben equilibrada sobre el cap, dreta com una reina, amb les joies posades i els talons —sí, talons per un camí de terra—. A Ferreries l'anomenaven la Gilda, com l'actriu de cinema. Era aquella mena de dona.
+
+Van viure aquí la seva edat daurada. Aïllats, sí. Però lliures.
+
+Fins que en Fernando va morir, el gener de 1941. Tenia 73 anys.
+
+I aleshores, el silenci. Imagineu-vos aquesta casa sense la seva veu, sense les seves festes, sense l'olor dels dolços que coïa al forn. Tres mesos abans de morir, sabent el que venia, en Fernando havia fet l'única cosa que podia: partir la seva vida en dos. La casa i el jardí els va cedir a la Xini, en vida. Tota la resta —les pastisseries, les propietats de Maó, els diners— va ser per a la Paca, la seva esposa legítima.
+
+D'un dia per l'altre, la Xini es va quedar amb les parets, però sense res a dins. Va acomiadar el jardiner. Va comprar gallines, porcs, un parell de vaques lleteres. I on abans hi havia hagut marbre i música, van començar a aparèixer animals per tot arreu. Les vaques es gratejaven contra les estàtues de les quatre estacions. Els porcs dormien on abans s'hi ballava. La Xini va aprendre a munyir, a segar, a fer formatge —un formatge blanc i salat que venia a les botigues de Ferreries—. La pobresa la va empènyer a robar hortalisses de les finques veïnes per sobreviure. Però mai va deixar de caminar ben dreta. I sempre amb talons: al final, amb les mans destrossades per la feina, ja no se'ls podia calçar sola. Caminava descalça fins a casa de la seva amiga Rafela, amb les sabates dins una bossa, i li demanava que l'ajudés a posar-se-les. Sempre amb tacó.
+
+Vint-i-cinc anys va resistir aquí tota sola. Sense rendir-se. Sense marxar. Com si anar-se'n fos trair la memòria d'en Fernando.
+
+Va morir l'octubre de 1966, als 69 anys. La van trobar les seves amigues a la cuina, asseguda en una cadira, amb el cap sobre la taula. A la seva tomba, al cementiri de Maó, no hi ha cap làpida que recordi el seu nom.
+
+Els seus germans van arribar de la península, van vendre el poc que tenia valor i van cremar la resta. Literalment. Van apilar matalassos, retrats, quadres, cartes, catifes, mobles —tota una vida— al pati, i hi van calar foc. Cendra i silenci van tancar la història d'en Fernando i la Xini.
+
+Però la terra recorda.
+
+Amb els anys, aquesta finca va anar canviant de mans fins que algú hi va veure el que en Fernando hi va veure el 1917: no pas un negoci, sinó una possibilitat. El que avui veieu al vostre voltant —l'hotel, la formatgeria, el celler, les vinyes— és un acte de resurrecció. És la prova que un lloc que ha conegut l'amor, la decadència i l'abandonament pot renéixer i donar fruits. Fruits que avui, literalment, podreu assaborir.
+
+Camineu ara cap a l'esquerra, on veureu la senyalització del punt número dos. Us espera un jardí que parla en silenci`},
+
+{id:'punto-2',num:'2',cat:'JARDÍ DE LES ESCULTURES',title:'Deu veus a l\'espiral',nextLabel:'Les Escultures una a una',
+trans:`Acabeu d'escoltar una història de foc. Els germans de la Xini van cremar tot el que hi havia en aquesta finca: els quadres, les cartes, els mobles, la memòria. I durant anys, aquí no hi va haver res. Només terra callada.
+
+El que ara teniu davant és la resposta.
+
+Abans de mirar les escultures, us demano que mireu a terra. Fixeu-vos en la forma del camí que recorrereu. La veieu? És una espiral. No és decoració: és una decisió. Aquest jardí, que ocupa més de deu mil metres quadrats, va ser dissenyat pel paisatgista Josep Bosch Espelta, deixeble del gran Nicolau Maria Rubió i Tudurí. I en Bosch va triar l'espiral perquè és la forma que adopta la vida. És a les galàxies, a les petxines dels cargols, a la doble hèlix de l'ADN. Si el traçat us recorda alguna cosa, probablement sigui el Museu Guggenheim de Nova York: el disseny d'aquest jardí està inspirat directament en la rampa helicoïdal de Frank Lloyd Wright. Vosaltres, en caminar per aquest sender, recorrereu aquesta mateixa idea: el pas de l'ésser humà per la Terra.
+
+El que va passar aquí per omplir-lo de veus va ser extraordinari. El maig de 2003, Menorca feia deu anys com a Reserva de la Biosfera, i per celebrar-ho es va organitzar el Primer Simposi Internacional Hort Sant Patrici. Durant vint-i-cinc dies, catorze artistes d'arreu del món —una paraguaiana, un italià, una coreana, un egipci, un romanès, un haitià establert a Bèlgica...— van conviure en aquesta finca. Van menjar plegats, van discutir plegats, van treballar la pedra plegats. I d'aquella convivència van néixer deu escultures tallades en marbre de Carrara. Deu respostes diferents a una mateixa pregunta: quina és la relació de l'ésser humà amb la natura?
+
+Mentre passegeu, les anireu trobant. Veureu la font de la Nélida Mendoza, l'artista paraguaiana, que va fer servir l'aigua com a matèria viva: l'aigua cau sobre la pedra i la va modelant lentament, igual que el temps modela la Terra. És l'única peça que no és aquí al jardí; la trobareu al costat del llac, perquè el seu missatge necessitava un altre escenari.
+
+Trobareu la Balança d'en Giacomo Santini, un jovencíssim escultor italià que va voler recordar-nos que l'equilibri entre l'home i la natura és fràgil. Les mans que veureu a la peça són reals: són motlles de les mans de nens que van venir durant el simposi.
+
+I veureu la Terra d'en George Dan Istrate, l'escultor romanès: una esfera perfecta partida per un tall net. És la intervenció de l'home. Si no canviem de rumb, la fractura serà irreversible.
+
+Així, escultura rere escultura, aquest jardí us anirà parlant. Escolteu-lo. Cada peça és una carta d'amor —o d'advertència— a l'illa que ens acull.
+
+Preneu-vos el vostre temps. Quan estigueu a punt, seguiu l'espiral cap al punt tres, on la memòria d'aquesta terra es fa líquida. I si voleu conèixer cada escultura amb detall, quedeu-vos: recorrerem les deu veus d'aquest jardí, una a una.`},
+
+{id:'punto-2b',num:'2b',cat:'LES ESCULTURES UNA A UNA',title:'Marbre amb nom propi',nextLabel:'Vinyes',
+trans:`Nélida Mendoza — Paraguai.
+Comencem per la que no és aquí. L'obra de la Nélida es troba al llac de l'hotel, i hi ha una raó poderosa: la seva matèria primera no és només la pedra, sinó l'aigua. La Nélida utilitza l'aigua com un element viu que transforma l'escultura amb el pas del temps. L'aigua va donant forma lentament a una font que representa la Terra. És una obra que canvia, que envelleix, que respira. Per això necessitava ser on l'aigua mana.
+
+Giacomo Santini — Itàlia.
+En Giacomo era tot just un jove quan va arribar al simposi, però el seu missatge era el d'un savi. La seva «Balança» ens parla de l'equilibri fràgil entre la força de la natura i la de l'home. Les mans que veieu a la peça no són inventades: són motlles reals de les mans de nens que van participar durant aquells vint-i-cinc dies. La innocència sostenint el pes del món.
+
+Oliviero Bertolasso — Itàlia i Alemanya.
+L'italo-alemany va triar la figura humana per llançar un missatge incòmode. La seva obra és figurativa i deliberadament pessimista: ens confronta amb el futur de la natura i amb la responsabilitat que tenim en la seva conservació. No és una escultura que busqui agradar; busca incomodar. I aquí rau la seva força.
+
+Shin Myong-Ok — Corea.
+L'artista coreana ens porta al terreny espiritual. La seva escultura evoca la imposició de mans, aquell gest universal que, segons la cultura, pot significar curació o destrucció, benedicció o condemna. Les formes que veieu suggereixen mans obertes sobre la natura. La pregunta que deixa en l'aire és poderosa: estem guarint la Terra o l'estem fent emmalaltir?
+
+Tristán Casamajor — Haití, resident a Bèlgica.
+En Tristán va crear un enorme tòtem que juga amb els elements i utilitza el sol com a protagonista. És, literalment, un rellotge de sol: l'evolució natural de la Terra marcada per la llum. Si us fixeu en les formes del tòtem, hi descobrireu siluetes que recorden el cos humà. El temps de la natura i el temps de l'home, fonent-se en la mateixa pedra.
+
+Said Badr — Egipte.
+L'egipci va concebre una obra vertical, gairebé monumental, dedicada a enaltir la magnitud de la natura a Menorca. La verticalitat no és casual: és la terra que s'alça, que s'aixeca, que reclama la seva presència davant d'un ésser humà que tendeix a mirar només endavant. En Said ens demana que mirem cap amunt.
+
+George Dan Istrate — Romania.
+Aquesta és una de les escultures més impactants del jardí. El jove romanès va tallar una esfera perfecta —la Terra— i després la va partir amb un tall transversal net. Aquella incisió és la intervenció de l'home: precisa, freda, irreversible si no actuem a temps. La perfecció trencada. Un advertiment tallat en marbre de Carrara.
+
+Toni Capó — Mallorca.
+El mallorquí va treballar per primera vegada en marbre per a aquest simposi, i va triar un tema que coneix bé: la fragilitat de l'ésser humà davant de la duresa de la natura. La seva escultura figurativa evoca la forma de les roques abruptes de la cara nord de l'illa, aquella costa castigada sense pietat per la tramuntana. L'home tallat a la roca, resistint el vent. O intentant-ho.
+
+Filippo Tincolini — Itàlia.
+En Filippo utilitza el cos humà com a vehicle conceptual. La seva obra representa un pubis femení i parla de la fertilitat, de l'origen de tota vida. És una peça directa, sense metàfores pel mig: la vida neix del cos, i el cos neix de la terra. El cicle tancat.
+
+Cadascuna d'aquestes deu peces va ser creada aquí, en aquesta finca, amb marbre de Carrara dut expressament per al simposi. Els artistes van conviure durant vint-i-cinc dies, van dormir aquí, van menjar aquí, van respirar aquest aire. I es nota: aquestes escultures no són peces de museu traslladades; van néixer d'aquesta terra i per a aquesta terra.
+
+Preneu-vos el temps que necessiteu. Quan estigueu a punt, seguiu l'espiral cap al punt tres.`},
+
+{id:'punto-3',num:'3',cat:'VINYES',title:'Ceps que van sobreviure al silenci',nextLabel:'Formatgeria',
+trans:`Acabeu de recórrer un jardí que avui és un dels racons més íntims de Sant Patrici.
+Anys enrere, en temps de la Xini i en Fernando, el jardí va donar vida a festes de verema, sopars sota les estrelles, trobades on un pescador de Fornells podia seure al costat d'un ambaixador i ningú no preguntava d'on venies, només si et volies quedar.
+La Xini i en Fernando van entendre una cosa que molt poca gent entén: que un lloc només pren vida quan l'omples de persones. I que la bellesa, si no es comparteix, no serveix de res.
+
+Aquí, a les vinyes, no hi ha escultures ni jardins. Només filades de ceps sota el sol. Sembla senzill. Però aquests ceps que veieu són supervivents. I per entendre per què, cal que conegueu una història que comença fa més de dos mil anys.
+
+Els romans ja feien vi a Menorca. Aquesta illa, batuda per la tramuntana i acaronada pel Mediterrani, va resultar ser un lloc extraordinari per a la vinya. Durant segles, el vi menorquí va ser un secret ben guardat. Fins que van arribar els britànics.
+
+Al segle XVIII, Menorca va passar a mans de l'Imperi Britànic, i amb ells va arribar una set insaciable. La Royal Navy necessitava vi, els comerciants volien vi, i l'illa sencera es va transformar en una vinya flotant. El port de Maó n'exportava milions de litres. Va ser l'edat d'or.
+
+I aleshores, el desastre. A finals del segle XIX, un insecte microscòpic anomenat fil·loxera va travessar l'Atlàntic amagat en uns ceps americans i va arrasar les vinyes de tota Europa. Menorca no se'n va salvar. En pocs anys, el que havia trigat segles a créixer va desaparèixer. I el silenci es va instal·lar en aquesta terra durant més d'un segle.
+
+No va ser fins a l'any 2000 que alguns valents van començar a plantar de nou. I el 2002, Sant Patrici va decidir sumar-se a aquell renaixement. Van plantar entre dues i tres hectàrees de vinyes on abans només hi havia camp buit. El 2005 van fundar formalment el celler. I el 2008 van embotellar el primer vi. Sis anys del cep a la copa. Així de lenta és la paciència quan es fa ben feta.
+
+Les varietats que veieu aquí no van ser triades a l'atzar.
+Merlot, Cabernet Sauvignon i Syrah per als negres.
+Chardonnay, Moscatell i Prensal per als blancs.
+Són raïms que estimen les condicions extremes: el sol brutal de l'estiu menorquí, la tramuntana que endureix la pell del raïm i concentra els sabors, i la brisa marina que aporta aquella salinitat subtil que després trobareu a la copa.
+
+Aquí tot és qüestió d'equilibri. La calor dona sucre, que es tradueix en cos i alcohol. El vent i la frescor nocturna conserven l'acidesa, que aporta frescor i elegància. El resultat és un vi que només pot néixer aquí. Un vi amb denominació Vi de la Terra Illa de Menorca.
+
+Mireu els ceps un moment. Semblen modestos, gairebé fràgils. Però sota terra, les seves arrels s'estenen metres i metres buscant aigua i minerals. El que no es veu és el que importa. Com en tantes coses.
+
+Camineu cap al punt quatre. Entrarem ara en un dels llocs més antics d'aquesta finca: el lloc on les mans converteixen la llet en història.`},
+
+{id:'punto-4',num:'4',cat:'FORMATGERIA',title:'On les mans modelen el temps',nextLabel:'Celler',
+trans:`Sou davant de la nostra formatgeria, i vull que us prepareu per a una cosa. Si venguéssiu al matí, veuríeu a través dels vidres un ritual que es repeteix aquí exactament igual que fa dos-cents anys. Els nostres mestres formatgers modelen cada peça, una per una, amb les mans. Sense motlles industrials. Sense dreceres. Només un drap de cotó —que anomenem «fogasser»—, un cordill —el «lligam»— i la pressió d'unes mans que saben exactament quanta força cal aplicar.
+
+Aquell saber no s'aprèn en cap llibre. S'hereta. Es transmet de mà en mà, de gest en gest, durant més de trenta anys de trajectòria en el nostre cas.
+
+Deixeu-me explicar-vos com neix un formatge a Sant Patrici, pas a pas.
+
+Tot comença amb la llet. Llet fresca de vaca del nostre entorn, del camp de Menorca.
+La qualitat d'aquesta llet ho determina tot: la pastura que mengen les vaques, la brisa marina que impregna els camps, la terra calcària de Menorca. Tot això ja és a la llet abans que nosaltres toquem res.
+
+La llet s'aboca en grans cubes i s'hi afegeix quall natural. En uns quaranta minuts, la llet es transforma: deixa de ser líquida i es converteix en una massa gelatinosa, la quallada.
+
+És un moment gairebé màgic, una metamorfosi silenciosa.
+
+Llavors intervenen les mans. El mestre formatger talla la quallada amb un instrument anomenat lira, a trossos petits, perquè deixi anar el xerigot. Després recull aquella quallada i l'embolica amb el fogasser, el drap de cotó tradicional. L'estreny amb el lligam, el cordill, i comença el procés de premsat. A la premsa, s'expulsa el xerigot restant, gràcies a la pressió que s'exerceix amb un pes de 4,6 kg sobre la peça.
+
+Veieu aquell dibuix a la part de dalt del formatge, aquella mena de gravat en relleu? En diem «mamella». No és decoració: és l'empremta que deixa el drap en nuar-se sobre la quallada. És la signatura del mètode tradicional. Si un formatge té mamella, podeu estar segurs que unes mans humanes l'han format.
+
+Després ve el bany en salmorra. El formatge es submergeix en una solució d'aigua i sal durant hores. La sal penetra lentament, actua com a conservant natural i comença a definir-ne el sabor. I a partir d'aquí, el formatge entra en la fase més misteriosa: la maduració. En cambres amb temperatura i humitat controlades, el temps fa la seva feina. Setmanes, mesos, de vegades més d'un any.
+
+El formatge Maó-Menorca té Denominació d'Origen Protegida, cosa que vol dir que només es pot elaborar en aquesta illa, amb llet de vaca del camp menorquí, seguint un mètode específic i una normativa molt estricta.
+
+És un dels formatges més antics d'Espanya —s'han trobat restes d'estris formatgers en jaciments prehistòrics de Menorca—. Estem parlant d'un ofici que té més de tres mil anys.
+
+I a Sant Patrici, aquest ofici es tradueix en una família de formatges amb personalitats molt diferents.
+
+Dins de la nostra gamma amb Denominació d'Origen, hi trobareu tres edats. El Semicurat, amb més de 3 mesos de curació en cambra. És el nostre formatge més versàtil i el que millor representa l'essència de la D.O.P.
+Després ve el Curat, que ha passat més temps en cambra, amb més de 6 mesos de curació. És més ferm, més intens.
+Finalment, l'Anyenc, amb més d'un any de maduració en cambra. Un formatge que ha madurat pacientment fins a desenvolupar una profunditat de sabor extraordinària: trencadís i potent.
+
+El nostre formatge fresc s'elabora de la mateixa manera tradicional. Tanmateix, s'hi fa servir llet pasteuritzada, sense afegir-hi additius ni conservants. Es caracteritza per tenir un sabor molt suau i un color blanc intens.
+La nostra recepta és un bé molt preuat, una recepta heretada, que no trobareu en cap altra finca.
+
+Però la curiositat dels nostres formatgers no s'acaba aquí. També elaborem una línia gourmet, on juguem amb herbes i sabors aromàtics.
+
+A la nostra botiga-museu hi trobareu estris que feien servir els nostres formatgers d'una altra època a Sant Patrici. Premses de fusta originals, els motlles, etc.
+Són objectes humils, desgastats per l'ús, però són els testimonis muts d'un ofici que ens neguem a deixar morir.
+
+Camineu ara cap al punt cinc, on hi trobareu el nostre celler.`},
+
+{id:'punto-5',num:'5',cat:'CELLER',title:'On el silenci crea',nextLabel:'Botiga Museu',
+trans:`Noteu el canvi en entrar aquí. La temperatura baixa i la llum s'atenua.
+
+Us trobeu al celler de Sant Patrici.
+Si la formatgeria era el lloc de les mans, aquest és el lloc de la paciència.
+
+Fer vi és, en el fons, una negociació amb el temps. I aquesta negociació comença molt abans d'arribar aquí, a les vinyes que acabeu de veure.
+
+Tot arrenca amb la verema. Hi ha un instant precís —de vegades qüestió de dies— en què el raïm assoleix l'equilibri perfecte entre sucre i acidesa. Si t'avances, el vi serà prim i sense cos. Si t'endarrereixes, perdrà frescor i guanyarà un alcohol excessiu. A Menorca, on la calor de l'estiu accelera la maduració, aquell marge és encara més estret. Cal ser ràpid i certer. Es recull a primera hora del matí, amb la frescor de la nit encara a la pell del raïm, perquè arribi al celler en les millors condicions.
+
+Un cop aquí dins, el raïm comença la seva transformació. El primer pas és el desrapat: separar cada gra de la rama, el raspó, perquè aquella part llenyosa aportaria amargor i astringència al vi. Es fa amb cura, sense trencar els pinyols, que també podrien donar sabors no desitjats.
+
+Després ve l'esclafat, un premsat suau que allibera el most —el suc— sense aixafar les pells en excés.
+Als vins blancs, fem servir Prensal, Chardonnay i Moscatell. En aquest cas, el most se separa ràpidament de les pells per obtenir un suc net i delicat.
+Als negres fem servir Merlot, Cabernet Sauvignon i Syrah. El most fermenta en contacte amb les pells durant dies, perquè és allà on hi ha el color, els tanins i gran part del sabor.
+
+I aquí és on Sant Patrici fa una cosa que ens distingeix: fermentem a una temperatura molt baixa, al voltant dels catorze graus centígrads, força menys de l'habitual. Per què? Perquè una fermentació lenta és com una conversa llarga: extreu matisos que una fermentació ràpida no descobriria mai. Els llevats treballen a poc a poc, sense estrès, i produeixen aromes més fins, més complexos. Les notes florals, la fruita elegant, aquella sensació de frescor a la boca: tot això necessita temps i fred.
+
+Durant la fermentació, el sucre del raïm es transforma en alcohol i diòxid de carboni. És un procés natural, ancestral, que l'ésser humà va descobrir fa milers d'anys i que en essència no ha canviat: el raïm es vol convertir en vi. Nosaltres només l'acompanyem.
+
+Acabada la fermentació, ve el repòs. Mireu al vostre voltant: en aquelles cubes que veieu, el vi hi dorm durant mesos. Però no és un son passiu. El vi respira; una quantitat minúscula d'oxigen el va transformant lentament: suavitza els tanins —aquella sensació de sequedat a la boca—, arrodoneix el cos, i hi deixa notes noves que el raïm sol no hauria donat mai.
+
+L'enòleg decideix quant de temps descansa cada vi, com un director d'orquestra que assigna a cada instrument el seu moment.
+
+Després, el vi es clarifica i es filtra 2 o 3 vegades, amb uns filtres molt fins.
+
+Un cop filtrat i clarificat, només ens falta embotellar-lo, en ampolla de vidre. Allà el vi continua evolucionant en silenci i en foscor, afinant els seus aromes, integrant els seus sabors, fins que algú el descorxa i completa el cicle.
+
+Tots els nostres vins porten el segell «Vi de la Terra Illa de Menorca», la certificació que garanteix que han nascut d'aquestes vinyes, sota aquest sol i aquest vent, i que han estat elaborats íntegrament a l'illa.
+
+Des dels ceps que heu vist a fora fins a la copa que tastareu d'aquí a uns minuts, hauran passat mesos. Cada ampolla de Sant Patrici és temps condensat. Temps de sol, de vent, de mans, d'espera.`},
+
+{id:'punto-6',num:'6',cat:'BOTIGA MUSEU',title:'El moment d\'assaborir',nextLabel:null,
+trans:`I ara sí: ha arribat el moment de deixar d'escoltar i començar a assaborir. Dirigiu-vos a la nostra botiga-museu, on us espera un maridatge dels nostres formatges i els nostres vins. No tingueu pressa. Deixeu que el vi netegi el paladar, que el greix del formatge abraci l'acidesa. Busqueu els sabors que us he anat descrivint. Perquè tot el que heu escoltat avui —la història d'en Fernando i la Xini, l'espiral del jardí, els ceps que van sobreviure a la fil·loxera, les mans del formatger, el repòs del vi— tot això és, d'alguna manera, en el que estareu a punt de tastar.
+
+Gaudiu-ne. Aquest moment és vostre.`}
+],
+
+fr:[
+{id:'punto-1',num:'1',cat:'BÂTIMENT PRINCIPAL',title:'La maison que l\'amour interdit a bâtie',nextLabel:'Jardin des Sculptures',
+trans:`Arrêtez-vous un instant devant cette façade. Observez l'épaisseur de ces murs : plus d'un mètre de pierre de marès, la même qui fut posée ici en 1918. Et regardez ces proportions : le plan carré, la symétrie, ce perron d'entrée. Ce n'est pas une maison de campagne minorquine. Celui qui l'a fait construire voulait une villa à l'italienne, comme celles qu'il avait vues lors de ses voyages. Elle a l'air paisible, n'est-ce pas ? La pierre claire, les bougainvillées, cette lumière de Minorque qui caresse tout. Mais cette maison garde un secret. Car elle n'a été commandée par aucun noble, ni bâtie pour une famille. Cette maison, c'est un amour interdit qui l'a construite.
+
+Pour comprendre cette histoire, il faut d'abord voyager dans le Madrid du début du XXᵉ siècle. Imaginez Fernando Vives : né à Mahón en 1867, fils de la haute bourgeoisie minorquine, mais établi dans la capitale, où il avait bâti un petit empire. Il était propriétaire de « La Mahonesa », des pâtisseries célèbres qui apportaient les douceurs de Minorque dans les salons de Madrid. Collectionneur d'antiquités, passionné d'art arabe. Son propre frère, Antonio, devint l'un des numismates les plus importants d'Espagne, déclaré Fils Illustre de Mahón. Les Vives étaient des gens de poids. Et Fernando était marié à Francisca Segura — Paca, comme tout le monde l'appelait —, une femme issue du monde du spectacle et de la zarzuela.
+
+Mais Madrid lui pesait. Fernando avait la nostalgie de l'île, du calme, de l'odeur de la campagne. Et en 1917, il acheta ce domaine, cherchant un refuge où respirer loin du tumulte de la capitale. Le problème, c'est que Paca, habituée à la vie madrilène, n'éprouvait pas le moindre intérêt pour cette tranquillité minorquine. Fernando venait seul. Et comme à cette époque un homme ne s'occupait pas lui-même de la maison, il engagea une jeune femme pour l'aider.
+
+Elle s'appelait Virginia López Álvarez, bien que tout le monde finisse par la connaître sous le nom de Xini. Elle était arrivée de Valladolid, fille d'une famille modeste et nombreuse — sa mère avait eu vingt enfants, dont dix-huit avaient survécu. Xini travaillait déjà pour Fernando à Madrid, à la pâtisserie. Il l'emmena alors à Minorque pour s'occuper de la maison.
+
+Ce qui arriva ensuite était peut-être inévitable. Fernando venait de plus en plus souvent. Il restait de plus en plus longtemps. Jusqu'à ce qu'il cesse de repartir. Il était tombé amoureux de Xini. Paca, en l'apprenant, quitta le domaine et s'installa à Mahón. Et cette maison, celle qui se dresse devant vous, devint le foyer de Fernando et Xini.
+
+Il la combla de tout ce qu'elle méritait : des statues de marbre représentant les quatre saisons dans le jardin, des rideaux de velours rouge, un lit aux barreaux dorés avec des draps de soie. Fernando, peintre amateur, la portraiturait sous le porche pendant que la brise entrait par ces mêmes fenêtres que vous contemplez aujourd'hui. Pour vous donner une idée de qui était Xini : on raconte qu'elle parcourait à pied le trajet de ce domaine jusqu'au village avec un plateau de pastissets en équilibre sur la tête, droite comme une reine, parée de ses bijoux et juchée sur ses talons — oui, des talons sur un chemin de terre. À Ferreries, on la surnommait la Gilda, comme l'actrice de cinéma. C'était ce genre de femme.
+
+Ils vécurent ici leur âge d'or. Isolés, certes. Mais libres.
+
+Jusqu'à la mort de Fernando, en janvier 1941. Il avait 73 ans.
+
+Et alors, le silence. Imaginez cette maison sans sa voix, sans ses fêtes, sans l'odeur des douceurs qu'il y faisait cuire. Trois mois avant de mourir, sachant ce qui l'attendait, Fernando avait fait la seule chose qu'il pouvait faire : partager sa vie en deux. La maison et le jardin, il les céda à Xini, de son vivant. Tout le reste — les pâtisseries, les propriétés de Mahón, l'argent — revint à Paca, son épouse légitime.
+
+Du jour au lendemain, Xini se retrouva avec les murs, mais plus rien dedans. Elle renvoya le jardinier. Elle acheta des poules, des cochons, deux vaches laitières. Et là où il y avait eu du marbre et de la musique, des animaux commencèrent à apparaître partout. Les vaches se frottaient contre les statues des quatre saisons. Les cochons dormaient là où l'on avait dansé. Xini apprit à traire, à faucher, à faire du fromage — un fromage blanc et salé qu'elle vendait dans les boutiques de Ferreries. La pauvreté la poussa à voler des légumes dans les fermes voisines pour survivre. Mais elle ne cessa jamais de marcher droite. Et toujours sur ses talons : à la fin, les mains abîmées par le travail, elle ne pouvait plus les enfiler seule. Elle marchait pieds nus jusqu'à chez son amie Rafela, ses chaussures dans un sac, et lui demandait de l'aider à les mettre. Toujours en talons.
+
+Vingt-cinq ans, elle tint bon ici, toute seule. Sans se rendre. Sans partir. Comme si s'en aller aurait été trahir la mémoire de Fernando.
+
+Elle mourut en octobre 1966, à 69 ans. Ses amies la trouvèrent dans la cuisine, assise sur une chaise, la tête sur la table. Sur sa tombe, au cimetière de Mahón, aucune pierre tombale ne rappelle son nom.
+
+Ses frères arrivèrent de la péninsule, vendirent le peu qui avait de la valeur et brûlèrent le reste. Littéralement. Ils entassèrent matelas, portraits, tableaux, lettres, tapis, meubles — toute une vie — dans la cour, et y mirent le feu. Cendres et silence refermèrent l'histoire de Fernando et Xini.
+
+Mais la terre se souvient.
+
+Au fil des ans, ce domaine changea de mains, jusqu'à ce que quelqu'un y voie ce que Fernando y avait vu en 1917 : non pas une affaire, mais une possibilité. Ce que vous voyez aujourd'hui autour de vous — l'hôtel, la fromagerie, la cave, les vignobles — est un acte de résurrection. C'est la preuve qu'un lieu qui a connu l'amour, la décadence et l'abandon peut renaître et porter ses fruits. Des fruits qu'aujourd'hui, littéralement, vous allez pouvoir savourer.
+
+Dirigez-vous maintenant vers la gauche, où vous trouverez la signalisation du point numéro deux. Un jardin qui parle en silence vous y attend.`},
+
+{id:'punto-2',num:'2',cat:'JARDIN DES SCULPTURES',title:'Dix voix dans la spirale',nextLabel:'Les Sculptures une à une',
+trans:`Vous venez d'entendre une histoire de feu. Les frères de Xini ont brûlé tout ce qui se trouvait dans ce domaine : les tableaux, les lettres, les meubles, la mémoire. Et pendant des années, il n'y eut rien ici. Seulement une terre muette.
+
+Ce que vous avez maintenant devant vous est la réponse.
+
+Avant de regarder les sculptures, je vous invite à regarder le sol. Observez la forme du chemin que vous allez emprunter. La voyez-vous ? C'est une spirale. Ce n'est pas une décoration : c'est un choix. Ce jardin, qui occupe plus de dix mille mètres carrés, a été dessiné par le paysagiste Josep Bosch Espelta, disciple du grand Nicolau Maria Rubió i Tudurí. Et Bosch a choisi la spirale parce que c'est la forme qu'adopte la vie. Elle est dans les galaxies, dans les coquilles des escargots, dans la double hélice de l'ADN. Si ce tracé vous rappelle quelque chose, c'est probablement le Musée Guggenheim de New York : le dessin de ce jardin s'inspire directement de la rampe hélicoïdale de Frank Lloyd Wright. En marchant sur ce sentier, vous allez parcourir cette même idée : le passage de l'être humain sur la Terre.
+
+Ce qui s'est passé ici pour remplir ce lieu de voix fut extraordinaire. En mai 2003, Minorque célébrait ses dix ans en tant que Réserve de Biosphère, et pour marquer l'événement, on organisa le Premier Symposium International Hort Sant Patrici. Pendant vingt-cinq jours, quatorze artistes du monde entier — une Paraguayenne, un Italien, une Coréenne, un Égyptien, un Roumain, un Haïtien établi en Belgique... — ont vécu ensemble dans ce domaine. Ils ont mangé ensemble, débattu ensemble, travaillé la pierre ensemble. Et de cette cohabitation sont nées dix sculptures taillées dans le marbre de Carrare. Dix réponses différentes à une même question : quelle est la relation de l'être humain avec la nature ?
+
+Au fil de votre promenade, vous les découvrirez. Vous verrez la fontaine de Nélida Mendoza, l'artiste paraguayenne, qui a utilisé l'eau comme matière vivante : l'eau tombe sur la pierre et la façonne lentement, tout comme le temps façonne la Terre. C'est la seule pièce qui ne se trouve pas ici dans le jardin ; vous la découvrirez au bord du lac, car son message avait besoin d'un autre décor.
+
+Vous rencontrerez la Balance de Giacomo Santini, un très jeune sculpteur italien qui a voulu nous rappeler combien l'équilibre entre l'homme et la nature est fragile. Les mains que vous verrez sur la pièce sont bien réelles : ce sont des moulages de mains d'enfants venus pendant le symposium.
+
+Et vous verrez la Terre de George Dan Istrate, le sculpteur roumain : une sphère parfaite fendue par une entaille nette. C'est l'intervention de l'homme. Si nous ne changeons pas de cap, la fracture sera irréversible.
+
+Ainsi, sculpture après sculpture, ce jardin va vous parler. Écoutez-le. Chaque pièce est une lettre d'amour — ou d'avertissement — adressée à l'île qui nous accueille.
+
+Prenez votre temps. Quand vous serez prêts, suivez la spirale jusqu'au point trois, là où la mémoire de cette terre devient liquide. Et si vous souhaitez découvrir chaque sculpture en détail, restez avec nous : nous allons parcourir les dix voix de ce jardin, une à une.`},
+
+{id:'punto-2b',num:'2b',cat:'LES SCULPTURES UNE À UNE',title:'Marbre avec un nom',nextLabel:'Les Vignobles',
+trans:`Nélida Mendoza — Paraguay.
+Commençons par celle qui n'est pas ici. L'œuvre de Nélida se trouve au bord du lac de l'hôtel, et il y a une raison profonde à cela : sa matière première n'est pas seulement la pierre, mais aussi l'eau. Nélida utilise l'eau comme un élément vivant qui transforme la sculpture au fil du temps. L'eau donne peu à peu forme à une fontaine qui représente la Terre. C'est une œuvre qui change, qui vieillit, qui respire. Voilà pourquoi elle devait se trouver là où l'eau règne.
+
+Giacomo Santini — Italie.
+Giacomo était à peine un jeune homme lorsqu'il est arrivé au symposium, mais son message était celui d'un sage. Sa « Balance » nous parle de l'équilibre fragile entre la force de la nature et celle de l'homme. Les mains que vous voyez sur la pièce ne sont pas inventées : ce sont des moulages réels de mains d'enfants ayant participé durant ces vingt-cinq jours. L'innocence soutenant le poids du monde.
+
+Oliviero Bertolasso — Italie et Allemagne.
+L'italo-allemand a choisi la figure humaine pour délivrer un message dérangeant. Son œuvre est figurative et délibérément pessimiste : elle nous confronte à l'avenir de la nature et à la responsabilité qui nous incombe dans sa préservation. Ce n'est pas une sculpture qui cherche à plaire ; elle cherche à déranger. Et c'est là que réside sa force.
+
+Shin Myong-Ok — Corée.
+L'artiste coréenne nous conduit sur le terrain spirituel. Sa sculpture évoque l'imposition des mains, ce geste universel qui, selon les cultures, peut signifier la guérison ou la destruction, la bénédiction ou la condamnation. Les formes que vous voyez suggèrent des mains ouvertes au-dessus de la nature. La question qu'elle laisse en suspens est puissante : sommes-nous en train de guérir la Terre ou de la rendre malade ?
+
+Tristán Casamajor — Haïti, résidant en Belgique.
+Tristán a créé un immense totem qui joue avec les éléments et prend le soleil pour protagoniste. C'est, littéralement, un cadran solaire : l'évolution naturelle de la Terre rythmée par la lumière. Si vous observez attentivement les formes du totem, vous y découvrirez des silhouettes qui rappellent le corps humain. Le temps de la nature et le temps de l'homme, fondus dans la même pierre.
+
+Said Badr — Égypte.
+L'Égyptien a conçu une œuvre verticale, presque monumentale, dédiée à célébrer la grandeur de la nature à Minorque. La verticalité n'est pas fortuite : c'est la terre qui se redresse, qui s'élève, qui réclame sa présence face à un être humain qui n'a tendance à regarder que devant lui. Said nous demande de lever les yeux.
+
+George Dan Istrate — Roumanie.
+C'est l'une des sculptures les plus saisissantes du jardin. Le jeune Roumain a taillé une sphère parfaite — la Terre — puis l'a fendue d'une entaille transversale nette. Cette incision, c'est l'intervention de l'homme : précise, froide, irréversible si nous n'agissons pas à temps. La perfection brisée. Un avertissement taillé dans le marbre de Carrare.
+
+Toni Capó — Majorque.
+Le Majorquin a travaillé le marbre pour la première fois à l'occasion de ce symposium, et il a choisi un thème qu'il connaît bien : la fragilité de l'être humain face à la dureté de la nature. Sa sculpture figurative évoque la forme des rochers escarpés de la côte nord de l'île, ce littoral rudoyé sans pitié par la tramontane. L'homme taillé dans la roche, résistant au vent. Ou tentant de le faire.
+
+Filippo Tincolini — Italie.
+Filippo utilise le corps humain comme vecteur conceptuel. Son œuvre représente un pubis féminin et parle de fertilité, de l'origine de toute vie. C'est une pièce directe, sans métaphores intermédiaires : la vie naît du corps, et le corps naît de la terre. Le cycle bouclé.
+
+Chacune de ces dix pièces a été créée ici, dans ce domaine, à partir d'un marbre de Carrare acheminé expressément pour le symposium. Les artistes ont cohabité pendant vingt-cinq jours, ils ont dormi ici, mangé ici, respiré cet air. Et cela se ressent : ces sculptures ne sont pas des pièces de musée transportées ; elles sont nées de cette terre et pour cette terre.
+
+Prenez le temps qu'il vous faut. Quand vous serez prêts, suivez la spirale jusqu'au point trois.`},
+
+{id:'punto-3',num:'3',cat:'LES VIGNOBLES',title:'Ceps qui ont survécu au silence',nextLabel:'Fromagerie',
+trans:`Vous venez de parcourir un jardin qui est aujourd'hui l'un des recoins les plus intimes de Sant Patrici.
+Autrefois, du temps de Xini et Fernando, ce jardin accueillait des fêtes des vendanges, des dîners sous les étoiles, des rencontres où un pêcheur de Fornells pouvait s'asseoir à côté d'un ambassadeur, et personne ne demandait d'où tu venais, seulement si tu voulais rester.
+Xini et Fernando avaient compris une chose que très peu de gens comprennent : qu'un lieu ne prend vie que lorsqu'on le remplit de personnes. Et que la beauté, si elle ne se partage pas, ne sert à rien.
+
+Ici, dans les vignobles, il n'y a ni sculptures ni jardins. Seulement des rangées de vignes sous le soleil. Cela paraît simple. Mais ces ceps que vous voyez sont des survivants. Et pour comprendre pourquoi, il vous faut découvrir une histoire qui commence il y a plus de deux mille ans.
+
+Les Romains faisaient déjà du vin à Minorque. Cette île, battue par la tramontane et caressée par la Méditerranée, s'avéra être un lieu exceptionnel pour la vigne. Pendant des siècles, le vin minorquin fut un secret bien gardé. Jusqu'à l'arrivée des Britanniques.
+
+Au XVIIIᵉ siècle, Minorque passa aux mains de l'Empire britannique, et avec eux arriva une soif insatiable. La Royal Navy avait besoin de vin, les commerçants en voulaient, et l'île tout entière se transforma en un vignoble flottant. Le port de Mahón en exportait des millions de litres. Ce fut l'âge d'or.
+
+Et puis, le désastre. À la fin du XIXᵉ siècle, un insecte microscopique appelé phylloxéra traversa l'Atlantique, caché dans quelques ceps américains, et dévasta les vignobles de toute l'Europe. Minorque n'y échappa pas. En quelques années, ce qui avait mis des siècles à pousser disparut. Et le silence s'installa sur cette terre pendant plus d'un siècle.
+
+Ce n'est qu'en l'an 2000 que quelques courageux se remirent à planter. Et en 2002, Sant Patrici décida de s'associer à cette renaissance. On planta entre deux et trois hectares de vignobles là où il n'y avait auparavant qu'un champ en friche. En 2005, la cave fut officiellement fondée. Et en 2008, on mit en bouteille le premier vin. Six ans du cep au verre. Voilà combien la patience est lente quand elle est bien faite.
+
+Les cépages que vous voyez ici n'ont pas été choisis au hasard.
+Merlot, Cabernet Sauvignon et Syrah pour les rouges.
+Chardonnay, Muscat et Prensal pour les blancs.
+Ce sont des raisins qui aiment les conditions extrêmes : le soleil brûlant de l'été minorquin, la tramontane qui durcit la peau du grain et concentre les saveurs, et la brise marine qui apporte cette subtile salinité que vous retrouverez ensuite dans le verre.
+
+Ici, tout est une question d'équilibre. La chaleur apporte le sucre, qui se traduit en corps et en alcool. Le vent et la fraîcheur nocturne préservent l'acidité, qui donne fraîcheur et élégance. Le résultat est un vin qui ne peut naître qu'ici. Un vin portant la dénomination Vi de la Terra Illa de Menorca.
+
+Regardez ces ceps un instant. Ils semblent modestes, presque fragiles. Mais sous le sol, leurs racines s'étendent sur des mètres et des mètres, en quête d'eau et de minéraux. C'est ce qui ne se voit pas qui compte. Comme pour tant de choses.
+
+Dirigez-vous vers le point quatre. Nous allons maintenant entrer dans l'un des lieux les plus anciens de ce domaine : le lieu où les mains transforment le lait en histoire.`},
+
+{id:'punto-4',num:'4',cat:'FROMAGERIE',title:'Là où les mains façonnent le temps',nextLabel:'Cave',
+trans:`Vous vous trouvez devant notre fromagerie, et je veux que vous vous prépariez à quelque chose. Si vous veniez le matin, vous verriez à travers les vitres un rituel qui se répète ici exactement comme il y a deux cents ans. Nos maîtres fromagers modèlent chaque pièce, une par une, à la main. Sans moules industriels. Sans raccourcis. Seulement un linge de coton — que nous appelons « fogasser » —, une ficelle — le « lligam » — et la pression de mains qui savent exactement quelle force appliquer.
+
+Ce savoir ne s'apprend pas dans les livres. Il se transmet. Il passe de main en main, de geste en geste, et dans notre cas, depuis plus de trente ans de métier.
+
+Laissez-moi vous expliquer comment naît un fromage à Sant Patrici, étape par étape.
+
+Tout commence avec le lait. Du lait frais de vache provenant de notre environnement, de la campagne de Minorque.
+La qualité de ce lait détermine tout : le pâturage que broutent les vaches, la brise marine qui imprègne les champs, la terre calcaire de Minorque. Tout cela est déjà dans le lait avant même que nous ne touchions à quoi que ce soit.
+
+Le lait est versé dans de grandes cuves, et on y ajoute de la présure naturelle. En une quarantaine de minutes, le lait se transforme : il cesse d'être liquide et devient une masse gélatineuse, le caillé.
+
+C'est un moment presque magique, une métamorphose silencieuse.
+
+Les mains entrent alors en scène. Le maître fromager coupe le caillé avec un instrument appelé lyre, en petits morceaux, pour qu'il libère le petit-lait. Puis il recueille ce caillé et l'enveloppe dans le fogasser, le linge de coton traditionnel. Il le noue avec le lligam, la ficelle, et le processus de pressage commence. Sous la presse, le petit-lait restant est expulsé grâce à la pression exercée par un poids de 4,6 kg sur la pièce.
+
+Voyez-vous ce dessin sur le dessus du fromage, cette sorte de gravure en relief ? Nous l'appelons « mamella ». Ce n'est pas une décoration : c'est l'empreinte laissée par le linge lorsqu'il est noué sur le caillé. C'est la signature de la méthode traditionnelle. Si un fromage porte la mamella, vous pouvez être sûrs que des mains humaines l'ont façonné.
+
+Ensuite vient le bain de saumure. Le fromage est plongé dans une solution d'eau et de sel pendant plusieurs heures. Le sel pénètre lentement, agit comme conservateur naturel et commence à définir la saveur. Et à partir de là, le fromage entre dans sa phase la plus mystérieuse : l'affinage. Dans des chambres à température et humidité contrôlées, le temps fait son œuvre. Des semaines, des mois, parfois plus d'un an.
+
+Le fromage Mahón-Minorque bénéficie d'une Appellation d'Origine Protégée, ce qui signifie qu'il ne peut être élaboré que sur cette île, avec du lait de vache issu de la campagne minorquine, en suivant une méthode spécifique et une réglementation très stricte.
+
+C'est l'un des fromages les plus anciens d'Espagne — des vestiges d'ustensiles fromagers ont été retrouvés dans des sites préhistoriques de Minorque. Nous parlons d'un métier vieux de plus de trois mille ans.
+
+Et à Sant Patrici, ce métier se traduit en une famille de fromages aux personnalités bien distinctes.
+
+Au sein de notre gamme sous Appellation d'Origine, vous trouverez trois âges. Le Semi-affiné, avec plus de 3 mois d'affinage en cave. C'est notre fromage le plus polyvalent et celui qui représente le mieux l'essence de l'A.O.P.
+Vient ensuite l'Affiné, qui a passé plus de temps en cave, avec plus de 6 mois d'affinage. Il est plus ferme, plus intense.
+Enfin, le Vieux, avec plus d'un an de maturation en cave. Un fromage qui a patiemment mûri jusqu'à développer une profondeur de saveur extraordinaire : friable et puissant.
+
+Notre fromage frais est élaboré selon la même méthode traditionnelle. Toutefois, nous utilisons du lait pasteurisé, sans ajout d'additifs ni de conservateurs. Il se caractérise par une saveur très douce et un blanc intense.
+Notre recette est un bien précieux, une recette transmise en héritage, que vous ne trouverez dans aucun autre domaine.
+
+Mais la curiosité de nos fromagers ne s'arrête pas là. Nous élaborons également une ligne gourmet, où nous jouons avec les herbes et les saveurs aromatiques.
+
+Dans notre boutique-musée, vous trouverez des ustensiles qu'utilisaient nos fromagers d'autrefois à Sant Patrici. Des presses en bois d'origine, les moules, et bien d'autres objets encore.
+Ce sont des objets humbles, usés par le temps, mais ils sont les témoins muets d'un métier que nous refusons de laisser disparaître.
+
+Dirigez-vous maintenant vers le point cinq, où vous trouverez notre cave.`},
+
+{id:'punto-5',num:'5',cat:'CAVE',title:'Là où le silence crée',nextLabel:'Boutique-Musée',
+trans:`Sentez le changement en entrant ici. La température baisse et la lumière se tamise.
+
+Vous vous trouvez dans la cave de Sant Patrici.
+Si la fromagerie était le lieu des mains, celui-ci est le lieu de la patience.
+
+Faire du vin, c'est au fond une négociation avec le temps. Et cette négociation commence bien avant d'arriver ici, dans les vignes que vous venez de voir.
+
+Tout démarre avec les vendanges. Il existe un instant précis — parfois une question de jours — où le raisin atteint l'équilibre parfait entre sucre et acidité. Si l'on s'y prend trop tôt, le vin sera maigre et sans corps. Si l'on tarde, il perdra sa fraîcheur et gagnera un alcool excessif. À Minorque, où la chaleur estivale accélère la maturation, cette marge est encore plus étroite. Il faut être rapide et précis. On récolte aux premières heures du matin, avec la fraîcheur de la nuit encore sur la peau du raisin, pour qu'il arrive à la cave dans les meilleures conditions.
+
+Une fois ici, le raisin entame sa transformation. La première étape est l'éraflage : séparer chaque grain de la rafle, cette partie boisée, qui apporterait amertume et astringence au vin. Cela se fait avec soin, sans briser les pépins, qui pourraient eux aussi donner des saveurs indésirables.
+
+Vient ensuite le foulage, un pressurage doux qui libère le moût — le jus — sans écraser les peaux à l'excès.
+Pour les vins blancs, nous utilisons le Prensal, le Chardonnay et le Muscat. Dans ce cas, le moût est rapidement séparé des peaux afin d'obtenir un jus net et délicat.
+Pour les rouges, nous utilisons le Merlot, le Cabernet Sauvignon et la Syrah. Le moût fermente au contact des peaux pendant plusieurs jours, car c'est là que se trouvent la couleur, les tanins et une grande partie de la saveur.
+
+Et c'est ici que Sant Patrici fait quelque chose qui nous distingue : nous fermentons à très basse température, autour de quatorze degrés, bien en deçà de l'habitude. Pourquoi ? Parce qu'une fermentation lente est comme une longue conversation : elle révèle des nuances qu'une fermentation rapide ne découvrirait jamais. Les levures travaillent lentement, sans stress, et produisent des arômes plus fins, plus complexes. Les notes florales, le fruit élégant, cette sensation de fraîcheur en bouche : tout cela exige du temps et du froid.
+
+Pendant la fermentation, le sucre du raisin se transforme en alcool et en dioxyde de carbone. C'est un processus naturel, ancestral, que l'être humain a découvert il y a des milliers d'années et qui, en essence, n'a pas changé : le raisin veut devenir du vin. Nous ne faisons que l'accompagner.
+
+Une fois la fermentation achevée vient le repos. Regardez autour de vous : dans ces cuves que vous voyez, le vin dort pendant des mois. Mais ce n'est pas un sommeil passif. Le vin respire ; une infime quantité d'oxygène le transforme peu à peu : elle adoucit les tanins — cette sensation de sécheresse en bouche —, arrondit le corps, et laisse apparaître des notes nouvelles que le raisin seul n'aurait jamais données.
+
+L'œnologue décide du temps de repos de chaque vin, tel un chef d'orchestre qui assigne à chaque instrument son moment.
+
+Ensuite, le vin est clarifié et filtré 2 ou 3 fois, à l'aide de filtres très fins.
+
+Une fois filtré et clarifié, il ne nous reste plus qu'à le mettre en bouteille de verre. Là, le vin continue d'évoluer en silence et dans l'obscurité, affinant ses arômes, intégrant ses saveurs, jusqu'à ce que quelqu'un le débouche et complète le cycle.
+
+Tous nos vins portent le sceau « Vi de la Terra Illa de Menorca », la certification qui garantit qu'ils sont nés de ces vignes, sous ce soleil et ce vent, et qu'ils ont été intégralement élaborés sur l'île.
+
+Des ceps que vous avez vus dehors jusqu'au verre que vous dégusterez dans quelques minutes, des mois se seront écoulés. Chaque bouteille de Sant Patrici est du temps condensé. Du temps de soleil, de vent, de mains, d'attente.`},
+
+{id:'punto-6',num:'6',cat:'BOUTIQUE-MUSÉE',title:'Le moment de savourer',nextLabel:null,
+trans:`Et maintenant, oui : le moment est venu de cesser d'écouter pour commencer à savourer. Rendez-vous à notre boutique-musée, où vous attend un accord de nos fromages et de nos vins. Ne soyez pas pressés. Laissez le vin nettoyer le palais, laissez le gras du fromage étreindre l'acidité. Cherchez les saveurs que je vous ai décrites tout au long de la visite. Car tout ce que vous avez écouté aujourd'hui — l'histoire de Fernando et Xini, la spirale du jardin, les vignes qui ont survécu au phylloxéra, les mains du fromager, le repos du vin — tout cela se retrouve, d'une façon ou d'une autre, dans ce que vous êtes sur le point de goûter.
+
+Profitez-en. Ce moment est le vôtre.`}
+],
+
+de:[
+{id:'punto-1',num:'1',cat:'HAUPTGEBÄUDE',title:'Das Haus, das die verbotene Liebe erbaute',nextLabel:'Skulpturengarten',
+trans:`Halten Sie einen Moment vor dieser Fassade inne. Betrachten Sie die Dicke dieser Mauern: über einen Meter Marès-Stein, derselbe, der hier 1918 verbaut wurde. Und schauen Sie sich die Proportionen an: der quadratische Grundriss, die Symmetrie, diese Freitreppe am Eingang. Das ist kein menorquinisches Landhaus. Wer dieses Haus in Auftrag gab, wollte eine Villa im italienischen Stil, wie er sie auf seinen Reisen gesehen hatte. Es wirkt friedlich, nicht wahr? Heller Stein, Bougainvilleen, dieses menorquinische Licht, das alles liebkost. Doch dieses Haus hütet ein Geheimnis. Denn es wurde nicht von einem Adligen in Auftrag gegeben, noch für eine Familie errichtet. Dieses Haus hat eine verbotene Liebe erbaut.
+
+Um diese Geschichte zu verstehen, müssen wir zunächst ins Madrid des frühen zwanzigsten Jahrhunderts reisen. Stellen Sie sich Fernando Vives vor: 1867 in Mahón geboren, Sohn des gehobenen menorquinischen Bürgertums, aber in der Hauptstadt ansässig, wo er sich ein kleines Imperium aufgebaut hatte. Er war Inhaber von „La Mahonesa", berühmten Konditoreien, die die Süßigkeiten Menorcas in die Salons Madrids brachten. Sammler von Antiquitäten, leidenschaftlicher Liebhaber arabischer Kunst. Sein eigener Bruder Antonio brachte es zu einem der bedeutendsten Numismatiker Spaniens und wurde zum Ehrenbürger von Mahón ernannt. Die Vives waren Leute von Gewicht. Und Fernando war mit Francisca Segura verheiratet — Paca, wie alle sie nannten —, einer Frau, die aus der Welt der Bühne und der Zarzuela stammte.
+
+Doch Madrid lastete auf ihm. Fernando vermisste die Insel, die Ruhe, den Geruch des Landes. Und 1917 kaufte er dieses Anwesen, auf der Suche nach einem Rückzugsort, an dem er fern vom Lärm der Hauptstadt atmen konnte. Das Problem war, dass Paca, an das Leben in Madrid gewöhnt, diese menorquinische Ruhe nicht im Geringsten interessierte. Fernando kam allein. Und da sich ein Mann zu jener Zeit nicht selbst um den Haushalt kümmerte, engagierte er eine junge Frau, die ihm zur Hand gehen sollte.
+
+Sie hieß Virginia López Álvarez, doch alle Welt kannte sie schließlich nur unter dem Namen Xini. Sie war aus Valladolid gekommen, Tochter einer bescheidenen und riesigen Familie — ihre Mutter hatte zwanzig Kinder zur Welt gebracht, von denen achtzehn überlebten. Xini arbeitete bereits in Madrid für Fernando, in der Konditorei. Nun holte er sie nach Menorca, damit sie sich um das Haus kümmerte.
+
+Was danach geschah, war vielleicht unvermeidlich. Fernando kam immer öfter. Er blieb immer länger. Bis er schließlich nicht mehr abreiste. Er hatte sich in Xini verliebt. Als Paca davon erfuhr, verließ sie das Anwesen und zog nach Mahón. Und dieses Haus, das Sie vor sich haben, wurde zum Zuhause von Fernando und Xini.
+
+Er erfüllte es mit allem, was sie verdiente: Marmorstatuen der vier Jahreszeiten im Garten, rote Samtvorhänge, ein Bett mit goldenen Säulen und Seidenlaken. Fernando, Hobbymaler, porträtierte sie auf der Veranda, während die Brise durch eben jene Fenster wehte, die Sie jetzt sehen. Damit Sie sich ein Bild davon machen, wer Xini war: Man erzählt, sie sei von diesem Anwesen bis ins Dorf gelaufen, mit einem Tablett voller Pastissets auf dem Kopf balancierend, aufrecht wie eine Königin, mit ihrem Schmuck und ihren Stöckelschuhen — ja, Stöckelschuhe auf einem Feldweg. In Ferreries nannten sie die Leute „la Gilda", wie die Filmschauspielerin. Sie war diese Art von Frau.
+
+Sie erlebten hier ihr goldenes Zeitalter. Isoliert, ja. Aber frei.
+
+Bis Fernando im Januar 1941 starb. Er war 73 Jahre alt.
+
+Und dann, die Stille. Stellen Sie sich dieses Haus vor, ohne seine Stimme, ohne seine Feste, ohne den Duft der Süßigkeiten, die er backte. Drei Monate vor seinem Tod, im Wissen um das Kommende, hatte Fernando das einzig Mögliche getan: sein Leben in zwei Teile geteilt. Das Haus und den Garten überschrieb er Xini zu Lebzeiten. Alles Übrige — die Konditoreien, die Liegenschaften in Mahón, das Geld — ging an Paca, seine rechtmäßige Ehefrau.
+
+Von einem Tag auf den anderen blieb Xini mit den Mauern zurück, doch ohne alles, was darin gewesen war. Sie entließ den Gärtner. Sie kaufte Hühner, Schweine, ein Paar Milchkühe. Und wo zuvor Marmor und Musik gewesen waren, tauchten nun überall Tiere auf. Die Kühe scheuerten sich an den Statuen der vier Jahreszeiten. Die Schweine schliefen dort, wo man einst getanzt hatte. Xini lernte zu melken, zu mähen, Käse herzustellen — einen weißen, salzigen Käse, den sie in den Läden von Ferreries verkaufte. Die Armut trieb sie dazu, Gemüse von benachbarten Höfen zu stehlen, um zu überleben. Doch sie hörte nie auf, aufrecht zu gehen. Und stets auf Stöckeln: Am Ende, mit vom Arbeiten verwüsteten Händen, konnte sie sie sich nicht mehr allein anziehen. Dann lief sie barfuß zum Haus ihrer Freundin Rafela, die Schuhe in einer Tasche, und bat sie, ihr beim Anlegen zu helfen. Immer mit Absatz.
+
+Fünfundzwanzig Jahre hielt sie hier allein durch. Ohne aufzugeben. Ohne fortzugehen. Als ob Fortgehen Verrat an Fernandos Andenken gewesen wäre.
+
+Sie starb im Oktober 1966, im Alter von 69 Jahren. Ihre Freundinnen fanden sie in der Küche, auf einem Stuhl sitzend, den Kopf auf dem Tisch. Auf ihrem Grab, auf dem Friedhof von Mahón, erinnert kein Stein an ihren Namen.
+
+Ihre Brüder kamen vom Festland, verkauften das Wenige, was Wert hatte, und verbrannten den Rest. Buchstäblich. Sie stapelten Matratzen, Porträts, Gemälde, Briefe, Teppiche, Möbel — ein ganzes Leben — im Hof auf und zündeten alles an. Asche und Stille schlossen die Geschichte von Fernando und Xini.
+
+Doch die Erde erinnert sich.
+
+Im Laufe der Jahre wechselte das Anwesen den Besitzer, bis jemand darin das sah, was Fernando 1917 darin gesehen hatte: kein Geschäft, sondern eine Möglichkeit. Was Sie heute um sich herum sehen — das Hotel, die Käserei, das Weingut, die Weinberge — ist ein Akt der Auferstehung. Es ist der Beweis, dass ein Ort, der Liebe, Verfall und Verlassenheit gekannt hat, wieder auferstehen und Früchte tragen kann. Früchte, die Sie heute, ganz wörtlich, werden kosten können.
+
+Gehen Sie nun nach links, wo Sie die Beschilderung zum zweiten Punkt finden. Dort erwartet Sie ein Garten, der in der Stille spricht.`},
+
+{id:'punto-2',num:'2',cat:'SKULPTURENGARTEN',title:'Zehn Stimmen in der Spirale',nextLabel:'Die Skulpturen einzeln',
+trans:`Sie haben soeben eine Geschichte vom Feuer gehört. Xinis Brüder verbrannten alles, was sich in diesem Anwesen befand: die Gemälde, die Briefe, die Möbel, die Erinnerung. Und über Jahre gab es hier nichts. Nur stumme Erde.
+
+Was Sie nun vor sich haben, ist die Antwort.
+
+Bevor Sie die Skulpturen betrachten, bitte ich Sie, zunächst den Boden zu betrachten. Achten Sie auf die Form des Weges, den Sie gleich gehen werden. Sehen Sie sie? Es ist eine Spirale. Das ist keine Dekoration: Es ist eine Entscheidung. Dieser Garten, der über zehntausend Quadratmeter einnimmt, wurde vom Landschaftsarchitekten Josep Bosch Espelta gestaltet, einem Schüler des großen Nicolau Maria Rubió i Tudurí. Und Bosch wählte die Spirale, weil sie die Form ist, die das Leben annimmt. Sie findet sich in den Galaxien, in den Schneckenhäusern, in der Doppelhelix der DNA. Wenn Sie der Verlauf an etwas erinnert, so ist es vermutlich das Guggenheim-Museum in New York: Die Gestaltung dieses Gartens ist direkt von der spiralförmigen Rampe Frank Lloyd Wrights inspiriert. Indem Sie diesen Pfad beschreiten, gehen Sie eben diesen Gedanken nach: den Weg des Menschen auf der Erde.
+
+Was hier geschah, um diesen Ort mit Stimmen zu füllen, war außergewöhnlich. Im Mai 2003 feierte Menorca zehn Jahre als Biosphärenreservat, und zu diesem Anlass wurde das Erste Internationale Symposium Hort Sant Patrici veranstaltet. Fünfundzwanzig Tage lang lebten vierzehn Künstler aus aller Welt — eine Paraguayerin, ein Italiener, eine Koreanerin, ein Ägypter, ein Rumäne, ein in Belgien ansässiger Haitianer … — in diesem Anwesen zusammen. Sie aßen gemeinsam, diskutierten gemeinsam, bearbeiteten gemeinsam den Stein. Und aus diesem Zusammenleben entstanden zehn Skulpturen, gehauen aus Carrara-Marmor. Zehn verschiedene Antworten auf ein und dieselbe Frage: Wie ist das Verhältnis des Menschen zur Natur?
+
+Beim Umherschlendern werden Sie ihnen begegnen. Sie werden den Brunnen von Nélida Mendoza sehen, der paraguayischen Künstlerin, die das Wasser als lebendigen Werkstoff nutzte: Das Wasser fällt auf den Stein und formt ihn langsam, so wie die Zeit die Erde formt. Es ist das einzige Werk, das sich nicht hier im Garten befindet; Sie werden es am See entdecken, denn seine Botschaft brauchte eine andere Kulisse.
+
+Sie werden der Waage von Giacomo Santini begegnen, einem blutjungen italienischen Bildhauer, der uns daran erinnern wollte, wie zerbrechlich das Gleichgewicht zwischen Mensch und Natur ist. Die Hände, die Sie an dem Werk sehen, sind echt: Es sind Abgüsse der Hände von Kindern, die während des Symposiums zu Besuch kamen.
+
+Und Sie werden die Erde von George Dan Istrate sehen, dem rumänischen Bildhauer: eine perfekte Kugel, durchtrennt von einem sauberen Schnitt. Das ist der Eingriff des Menschen. Wenn wir nicht umsteuern, wird der Bruch unumkehrbar sein.
+
+So wird dieser Garten, Skulptur um Skulptur, zu Ihnen sprechen. Hören Sie ihm zu. Jedes Werk ist ein Liebesbrief — oder eine Warnung — an die Insel, die uns aufnimmt.
+
+Nehmen Sie sich Zeit. Wenn Sie bereit sind, folgen Sie der Spirale zum dritten Punkt, dort, wo die Erinnerung dieses Landes flüssig wird. Und falls Sie jede Skulptur im Detail kennenlernen möchten, bleiben Sie: Wir werden die zehn Stimmen dieses Gartens eine nach der anderen durchgehen.`},
+
+{id:'punto-2b',num:'2b',cat:'DIE SKULPTUREN EINZELN',title:'Marmor mit Namen',nextLabel:'Die Weinberge',
+trans:`Nélida Mendoza — Paraguay.
+Beginnen wir mit derjenigen, die nicht hier ist. Nélidas Werk befindet sich am See des Hotels, und dafür gibt es einen gewichtigen Grund: Ihr Rohstoff ist nicht nur der Stein, sondern auch das Wasser. Nélida nutzt das Wasser als lebendiges Element, das die Skulptur im Laufe der Zeit verwandelt. Das Wasser formt langsam einen Brunnen, der die Erde darstellt. Es ist ein Werk, das sich verändert, das altert, das atmet. Darum musste es dort stehen, wo das Wasser regiert.
+
+Giacomo Santini — Italien.
+Giacomo war noch kaum mehr als ein Junge, als er zum Symposium kam, doch seine Botschaft war die eines Weisen. Seine „Waage" spricht vom zerbrechlichen Gleichgewicht zwischen der Kraft der Natur und der des Menschen. Die Hände, die Sie am Werk sehen, sind nicht erfunden: Es sind echte Abgüsse der Hände von Kindern, die während dieser fünfundzwanzig Tage mitwirkten. Die Unschuld, die das Gewicht der Welt trägt.
+
+Oliviero Bertolasso — Italien und Deutschland.
+Der Italo-Deutsche wählte die menschliche Gestalt, um eine unbequeme Botschaft zu senden. Sein Werk ist figurativ und bewusst pessimistisch: Es konfrontiert uns mit der Zukunft der Natur und mit der Verantwortung, die wir für ihren Erhalt tragen. Es ist keine Skulptur, die gefallen will; sie will verstören. Und genau darin liegt ihre Kraft.
+
+Shin Myong-Ok — Korea.
+Die koreanische Künstlerin führt uns auf spirituelles Terrain. Ihre Skulptur ruft das Handauflegen wach, jene universelle Geste, die je nach Kultur Heilung oder Zerstörung, Segen oder Verdammnis bedeuten kann. Die Formen, die Sie sehen, lassen geöffnete Hände über der Natur erahnen. Die Frage, die sie im Raum stehen lässt, ist mächtig: Heilen wir die Erde oder machen wir sie krank?
+
+Tristán Casamajor — Haiti, wohnhaft in Belgien.
+Tristán schuf einen mächtigen Totem, der mit den Elementen spielt und die Sonne zum Protagonisten macht. Es ist, im wahrsten Sinne des Wortes, eine Sonnenuhr: die natürliche Entwicklung der Erde, markiert vom Licht. Wenn Sie die Formen des Totems genau betrachten, werden Sie Silhouetten entdecken, die an den menschlichen Körper erinnern. Die Zeit der Natur und die Zeit des Menschen, verschmolzen im selben Stein.
+
+Said Badr — Ägypten.
+Der Ägypter entwarf ein vertikales, geradezu monumentales Werk, das der Erhabenheit der Natur auf Menorca huldigt. Die Vertikalität ist kein Zufall: Es ist die Erde, die sich aufrichtet, die sich erhebt, die ihre Präsenz einfordert gegenüber einem Menschen, der dazu neigt, nur nach vorn zu blicken. Said bittet uns, nach oben zu schauen.
+
+George Dan Istrate — Rumänien.
+Dies ist eine der eindrucksvollsten Skulpturen des Gartens. Der junge Rumäne schuf eine perfekte Kugel — die Erde — und durchtrennte sie mit einem sauberen Querschnitt. Dieser Einschnitt ist der Eingriff des Menschen: präzise, kalt, unumkehrbar, wenn wir nicht rechtzeitig handeln. Die zerbrochene Vollkommenheit. Eine Mahnung, gehauen in Carrara-Marmor.
+
+Toni Capó — Mallorca.
+Der Mallorquiner arbeitete für dieses Symposium zum ersten Mal mit Marmor und wählte ein Thema, das er bestens kennt: die Zerbrechlichkeit des Menschen angesichts der Härte der Natur. Seine figurative Skulptur ruft die Formen der schroffen Felsen der Nordküste der Insel wach, jener Küste, die von der Tramontana erbarmungslos gezeichnet wird. Der Mensch, in den Fels gehauen, dem Wind widerstehend. Oder es versuchend.
+
+Filippo Tincolini — Italien.
+Filippo nutzt den menschlichen Körper als konzeptionelles Vehikel. Sein Werk stellt einen weiblichen Schoß dar und spricht von Fruchtbarkeit, vom Ursprung allen Lebens. Es ist ein direktes Werk, ohne Umwege über Metaphern: Das Leben entspringt dem Körper, und der Körper entspringt der Erde. Der geschlossene Kreislauf.
+
+Jedes dieser zehn Werke wurde hier, in diesem Anwesen, geschaffen, aus Carrara-Marmor, der eigens für das Symposium herbeigeschafft wurde. Die Künstler lebten fünfundzwanzig Tage lang zusammen, schliefen hier, aßen hier, atmeten diese Luft. Und das spürt man: Diese Skulpturen sind keine Museumsstücke, die hierher verlegt wurden; sie sind aus dieser Erde und für diese Erde geboren.
+
+Nehmen Sie sich die Zeit, die Sie brauchen. Wenn Sie bereit sind, folgen Sie der Spirale zum dritten Punkt.`},
+
+{id:'punto-3',num:'3',cat:'DIE WEINBERGE',title:'Reben, die die Stille überlebten',nextLabel:'Käserei',
+trans:`Sie haben soeben einen Garten durchschritten, der heute zu den intimsten Winkeln von Sant Patrici zählt.
+Einst, zu Zeiten von Xini und Fernando, war dieser Garten Schauplatz von Weinlesefesten, Abendessen unter den Sternen, Begegnungen, bei denen sich ein Fischer aus Fornells neben einen Botschafter setzen konnte, und niemand fragte, wo du herkamst, nur ob du bleiben wolltest.
+Xini und Fernando hatten etwas verstanden, was nur wenige Menschen verstehen: dass ein Ort erst dann zum Leben erwacht, wenn man ihn mit Menschen füllt. Und dass Schönheit, wenn sie nicht geteilt wird, zu nichts nütze ist.
+
+Hier, in den Weinbergen, gibt es weder Skulpturen noch Gärten. Nur Reihen von Reben unter der Sonne. Es wirkt schlicht. Doch diese Rebstöcke, die Sie sehen, sind Überlebende. Und um zu verstehen, warum, müssen Sie eine Geschichte kennenlernen, die vor mehr als zweitausend Jahren beginnt.
+
+Schon die Römer kelterten auf Menorca Wein. Diese Insel, von der Tramontana gebeutelt und vom Mittelmeer umspült, erwies sich als außergewöhnlicher Ort für den Weinbau. Jahrhundertelang war der menorquinische Wein ein gut gehütetes Geheimnis. Bis die Briten kamen.
+
+Im achtzehnten Jahrhundert ging Menorca in die Hände des Britischen Empire über, und mit ihnen kam ein unstillbarer Durst. Die Royal Navy brauchte Wein, die Händler wollten Wein, und die gesamte Insel verwandelte sich in einen schwimmenden Weinberg. Der Hafen von Mahón exportierte Millionen Liter. Es war das goldene Zeitalter.
+
+Und dann, die Katastrophe. Ende des neunzehnten Jahrhunderts überquerte ein mikroskopisch kleines Insekt namens Reblaus, versteckt in einigen amerikanischen Reben, den Atlantik und verwüstete die Weinberge ganz Europas. Menorca blieb nicht verschont. Binnen weniger Jahre verschwand, was Jahrhunderte gebraucht hatte zu wachsen. Und die Stille legte sich für mehr als ein Jahrhundert über dieses Land.
+
+Erst im Jahr 2000 fingen einige Mutige wieder an zu pflanzen. Und 2002 beschloss Sant Patrici, sich dieser Wiedergeburt anzuschließen. Man pflanzte zwischen zwei und drei Hektar Weinberge dort, wo zuvor nur brachliegendes Feld gewesen war. 2005 wurde das Weingut formell gegründet. Und 2008 füllte man den ersten Wein in Flaschen. Sechs Jahre vom Rebstock bis ins Glas. So langsam ist die Geduld, wenn sie sich gut entfaltet.
+
+Die Rebsorten, die Sie hier sehen, wurden nicht zufällig gewählt.
+Merlot, Cabernet Sauvignon und Syrah für die Rotweine.
+Chardonnay, Muskateller und Prensal für die Weißweine.
+Es sind Trauben, die extreme Bedingungen lieben: die erbarmungslose Sonne des menorquinischen Sommers, die Tramontana, die die Haut der Traube härtet und die Aromen konzentriert, und die Meeresbrise, die jene dezente Salzigkeit einträgt, die Sie später im Glas wiederfinden werden.
+
+Hier ist alles eine Frage des Gleichgewichts. Die Wärme spendet den Zucker, der sich in Körper und Alkohol umsetzt. Der Wind und die nächtliche Kühle bewahren die Säure, die Frische und Eleganz verleiht. Das Ergebnis ist ein Wein, der nur hier entstehen kann. Ein Wein mit der Herkunftsbezeichnung Vi de la Terra Illa de Menorca.
+
+Betrachten Sie die Rebstöcke einen Moment. Sie wirken bescheiden, fast zerbrechlich. Doch unter der Erde erstrecken sich ihre Wurzeln über viele Meter, auf der Suche nach Wasser und Mineralien. Was man nicht sieht, ist das, was zählt. Wie bei so vielen Dingen.
+
+Gehen Sie nun zum vierten Punkt. Wir werden jetzt einen der ältesten Orte dieses Anwesens betreten: den Ort, an dem Hände Milch in Geschichte verwandeln.`},
+
+{id:'punto-4',num:'4',cat:'KÄSEREI',title:'Wo Hände die Zeit formen',nextLabel:'Weinkeller',
+trans:`Sie stehen vor unserer Käserei, und ich möchte Sie auf etwas einstimmen. Kämen Sie am Morgen, so würden Sie durch die Scheiben ein Ritual beobachten, das sich hier genauso wiederholt wie vor zweihundert Jahren. Unsere Käsemeister formen jedes Stück, eines nach dem anderen, von Hand. Ohne industrielle Formen. Ohne Abkürzungen. Nur ein Baumwolltuch — das wir „fogasser" nennen —, eine Schnur — den „lligam" — und den Druck von Händen, die genau wissen, wie viel Kraft sie einsetzen müssen.
+
+Dieses Wissen lernt man nicht aus einem Buch. Es wird vererbt. Es wird von Hand zu Hand, von Handgriff zu Handgriff weitergegeben, in unserem Fall über mehr als dreißig Jahre Erfahrung hinweg.
+
+Lassen Sie mich Ihnen Schritt für Schritt erklären, wie in Sant Patrici ein Käse entsteht.
+
+Alles beginnt mit der Milch. Frische Kuhmilch aus unserer Umgebung, von den Weiden Menorcas.
+Die Qualität dieser Milch bestimmt alles: das Gras, das die Kühe fressen, die Meeresbrise, die die Felder durchzieht, der kalkhaltige Boden Menorcas. All das steckt bereits in der Milch, bevor wir irgendetwas anrühren.
+
+Die Milch wird in große Bottiche gegossen, und es wird natürliches Lab hinzugefügt. In etwa vierzig Minuten verwandelt sich die Milch: Sie hört auf, flüssig zu sein, und wird zu einer gallertartigen Masse, dem Bruch.
+
+Es ist ein geradezu magischer Moment, eine stille Verwandlung.
+
+Dann treten die Hände in Aktion. Der Käsemeister schneidet den Bruch mit einem Werkzeug namens Käseharfe in kleine Stücke, damit die Molke abfließt. Dann sammelt er den Bruch ein und hüllt ihn in den fogasser, das traditionelle Baumwolltuch. Er bindet ihn mit dem lligam, der Schnur, zusammen, und der Pressvorgang beginnt. In der Presse wird die restliche Molke dank eines Gewichts von 4,6 kg, das auf dem Laib lastet, herausgedrückt.
+
+Sehen Sie diese Zeichnung auf der Oberseite des Käses, diese Art von Reliefprägung? Wir nennen sie „mamella". Das ist keine Verzierung: Es ist der Abdruck, den das Tuch hinterlässt, wenn es über dem Bruch zusammengebunden wird. Es ist die Signatur der traditionellen Methode. Wenn ein Käse eine mamella trägt, können Sie sicher sein, dass menschliche Hände ihn geformt haben.
+
+Danach folgt das Salzbad. Der Käse wird stundenlang in eine Salzwasserlösung getaucht. Das Salz dringt langsam ein, wirkt als natürliches Konservierungsmittel und beginnt, den Geschmack zu prägen. Und von da an tritt der Käse in die geheimnisvollste Phase ein: die Reifung. In Kammern mit kontrollierter Temperatur und Luftfeuchtigkeit tut die Zeit ihr Werk. Wochen, Monate, manchmal mehr als ein Jahr.
+
+Der Käse Mahón-Menorca trägt die geschützte Ursprungsbezeichnung, das bedeutet, er darf ausschließlich auf dieser Insel hergestellt werden, mit Kuhmilch aus der menorquinischen Landschaft, nach einer spezifischen Methode und unter sehr strengen Vorschriften.
+
+Er ist einer der ältesten Käse Spaniens — in prähistorischen Fundstätten auf Menorca wurden Reste von Käsereigeräten entdeckt. Wir sprechen von einem Handwerk, das über dreitausend Jahre alt ist.
+
+Und in Sant Patrici schlägt sich dieses Handwerk in einer Familie von Käsen mit sehr unterschiedlichen Charakteren nieder.
+
+Innerhalb unseres Sortiments mit Ursprungsbezeichnung finden Sie drei Reifestufen. Den Halbgereiften, mit über 3 Monaten Reifung in der Kammer. Er ist unser vielseitigster Käse und derjenige, der die Essenz der g.U. am besten verkörpert.
+Es folgt der Gereifte, der länger in der Kammer verbracht hat, mit über 6 Monaten Reifung. Er ist fester, intensiver.
+Und schließlich der Alte, mit über einem Jahr Reifung in der Kammer. Ein Käse, der geduldig gereift ist, bis er eine außergewöhnliche Geschmackstiefe entwickelt hat: brüchig und kraftvoll.
+
+Unser Frischkäse wird auf dieselbe traditionelle Art hergestellt. Allerdings wird pasteurisierte Milch verwendet, ohne Zusatz von Zusatz- oder Konservierungsstoffen. Er zeichnet sich durch einen sehr milden Geschmack und ein intensives Weiß aus.
+Unser Rezept ist ein kostbares Gut, ein ererbtes Rezept, das Sie auf keinem anderen Hof finden werden.
+
+Doch die Neugier unserer Käser endet hier nicht. Wir stellen auch eine Gourmet-Linie her, in der wir mit Kräutern und aromatischen Geschmacksnoten spielen.
+
+In unserem Museumsladen finden Sie Geräte, die unsere Käser in vergangenen Zeiten in Sant Patrici verwendeten. Originale Holzpressen, Formen und vieles mehr.
+Es sind schlichte Gegenstände, vom Gebrauch gezeichnet, aber sie sind die stummen Zeugen eines Handwerks, das wir nicht sterben lassen wollen.
+
+Gehen Sie nun zum fünften Punkt, wo Sie unser Weingut erwartet.`},
+
+{id:'punto-5',num:'5',cat:'WEINKELLER',title:'Wo die Stille erschafft',nextLabel:'Museumsshop',
+trans:`Spüren Sie den Wechsel beim Eintreten. Die Temperatur sinkt und das Licht dämpft sich ab.
+
+Sie befinden sich im Weinkeller von Sant Patrici.
+Wenn die Käserei der Ort der Hände war, so ist dies der Ort der Geduld.
+
+Wein zu machen ist im Grunde eine Verhandlung mit der Zeit. Und diese Verhandlung beginnt lange vor dem Eintreffen hier, in den Weinbergen, die Sie gerade gesehen haben.
+
+Alles startet mit der Weinlese. Es gibt einen ganz bestimmten Augenblick — manchmal eine Frage von Tagen —, in dem die Traube das perfekte Gleichgewicht zwischen Zucker und Säure erreicht. Ist man zu früh, wird der Wein dünn und körperlos. Ist man zu spät, verliert er an Frische und gewinnt an überschüssigem Alkohol. Auf Menorca, wo die sommerliche Hitze die Reifung beschleunigt, ist dieser Spielraum noch enger. Man muss schnell und treffsicher sein. Geerntet wird in den frühen Morgenstunden, wenn die Kühle der Nacht noch auf der Haut der Traube liegt, damit sie in bestem Zustand im Keller ankommt.
+
+Einmal hier drin, beginnt die Traube ihre Verwandlung. Der erste Schritt ist das Entrappen: Jede Beere wird vom Stielgerüst, dem Rappen, getrennt, denn dieser holzige Teil würde dem Wein Bitterkeit und Adstringenz verleihen. Das geschieht behutsam, ohne die Kerne zu zerbrechen, die ebenfalls unerwünschte Aromen abgeben könnten.
+
+Danach kommt das Quetschen, eine sanfte Pressung, die den Most — den Saft — freisetzt, ohne die Schalen übermäßig zu zerdrücken.
+Bei den Weißweinen verwenden wir Prensal, Chardonnay und Muskateller. Dabei wird der Most rasch von den Schalen getrennt, um einen klaren und feinen Saft zu erhalten.
+Bei den Rotweinen verwenden wir Merlot, Cabernet Sauvignon und Syrah. Der Most vergärt tagelang im Kontakt mit den Schalen, denn dort sitzen die Farbe, die Tannine und ein großer Teil des Geschmacks.
+
+Und hier tut Sant Patrici etwas, das uns auszeichnet: Wir vergären bei sehr niedriger Temperatur, um die vierzehn Grad Celsius, deutlich weniger als üblich. Warum? Weil eine langsame Gärung wie ein langes Gespräch ist: Sie fördert Nuancen zutage, die eine schnelle Gärung nie entdecken würde. Die Hefen arbeiten gemächlich, ohne Stress, und erzeugen feinere, komplexere Aromen. Die blumigen Noten, die elegante Frucht, jenes Gefühl von Frische am Gaumen: All das braucht Zeit und Kälte.
+
+Während der Gärung verwandelt sich der Zucker der Traube in Alkohol und Kohlendioxid. Es ist ein natürlicher, uralter Vorgang, den der Mensch vor Jahrtausenden entdeckt hat und der sich im Wesentlichen nicht verändert hat: Die Traube will zu Wein werden. Wir begleiten sie nur.
+
+Ist die Gärung beendet, folgt die Ruhephase. Schauen Sie sich um: In diesen Tanks, die Sie sehen, schläft der Wein monatelang. Doch es ist kein passiver Schlaf. Der Wein atmet; eine winzige Menge Sauerstoff verwandelt ihn langsam: Sie mildert die Tannine — jenes Gefühl von Trockenheit im Mund —, rundet den Körper ab und bringt neue Noten hervor, die die Traube allein nie hätte freigeben können.
+
+Der Önologe entscheidet, wie lange jeder Wein ruht, wie ein Dirigent, der jedem Instrument seinen Einsatz zuweist.
+
+Anschließend wird der Wein geklärt und 2 oder 3 Mal mit sehr feinen Filtern gefiltert.
+
+Einmal gefiltert und geklärt, bleibt nur noch das Abfüllen, in Glasflaschen. Dort entwickelt sich der Wein schweigend und im Dunkeln weiter, verfeinert seine Aromen, fügt seine Geschmacksnoten zusammen, bis jemand ihn entkorkt und den Kreislauf vollendet.
+
+Alle unsere Weine tragen das Siegel „Vi de la Terra Illa de Menorca", die Zertifizierung, die garantiert, dass sie aus diesen Reben, unter dieser Sonne und diesem Wind geboren wurden und vollständig auf der Insel erzeugt worden sind.
+
+Von den Rebstöcken, die Sie draußen gesehen haben, bis zu dem Glas, das Sie in wenigen Minuten verkosten werden, sind Monate vergangen. Jede Flasche von Sant Patrici ist verdichtete Zeit. Zeit aus Sonne, aus Wind, aus Händen, aus Geduld.`},
+
+{id:'punto-6',num:'6',cat:'MUSEUMSSHOP',title:'Der Moment zum Genießen',nextLabel:null,
+trans:`Und nun ist es so weit: Der Moment ist gekommen, mit dem Zuhören aufzuhören und mit dem Kosten zu beginnen. Begeben Sie sich zu unserem Museumsladen, wo Sie eine Kombination aus unseren Käsen und unseren Weinen erwartet. Lassen Sie sich Zeit. Lassen Sie den Wein den Gaumen reinigen, lassen Sie die Fettigkeit des Käses die Säure umarmen. Suchen Sie nach den Aromen, die ich Ihnen beschrieben habe. Denn all das, was Sie heute gehört haben — die Geschichte von Fernando und Xini, die Spirale des Gartens, die Reben, die die Reblaus überlebt haben, die Hände des Käsers, die Ruhe des Weins — all das steckt, auf die eine oder andere Weise, in dem, was Sie gleich kosten werden.
+
+Genießen Sie es. Dieser Moment gehört Ihnen.`}
+],
+
+it:[
+{id:'punto-1',num:'1',cat:'EDIFICIO PRINCIPALE',title:'La casa che l\'amore proibito costruì',nextLabel:'Giardino delle Sculture',
+trans:`Fermatevi un momento davanti a questa facciata. Osservate lo spessore di queste mura: più di un metro di pietra di marés, la stessa che fu posata qui nel 1918. E guardate le proporzioni: la pianta quadrata, la simmetria, quella scalinata d'ingresso. Questa non è una casa di campagna minorchina. Chi la fece costruire volle una villa in stile italiano, come quelle che aveva visto nei suoi viaggi. Sembra tranquilla, vero? Pietra chiara, buganvillee, quella luce di Minorca che accarezza ogni cosa. Ma questa casa custodisce un segreto. Perché non la commissionò un nobile, né fu eretta per una famiglia. Questa casa la costruì un amore proibito.
+
+Per capire questa storia bisogna viaggiare prima nella Madrid di inizio Novecento. Immaginate Fernando Vives: nato a Mahón nel 1867, figlio dell'alta borghesia minorchina, ma trasferitosi nella capitale, dove aveva costruito un piccolo impero. Era proprietario de "La Mahonesa", celebri pasticcerie che portavano i dolci di Minorca nei salotti di Madrid. Collezionista di antichità, appassionato d'arte araba. Suo fratello Antonio divenne uno dei più importanti numismatici di Spagna, dichiarato Figlio Illustre di Mahón. I Vives erano gente di peso. E Fernando era sposato con Francisca Segura —Paca, come la chiamavano tutti—, una donna che veniva dal mondo dello spettacolo e della zarzuela.
+
+Ma Madrid gli pesava. Fernando sentiva la nostalgia dell'isola, della calma, del profumo della campagna. E nel 1917 acquistò questa tenuta cercando un rifugio dove respirare lontano dal frastuono della capitale. Il problema fu che a Paca, abituata alla vita madrilena, quella quiete minorchina non interessava minimamente. Fernando veniva solo. E siccome a quell'epoca un uomo non si occupava della casa, assunse una giovane perché lo aiutasse.
+
+Si chiamava Virginia López Álvarez, anche se tutti avrebbero finito per conoscerla come Xini. Era arrivata da Valladolid, figlia di una famiglia umile ed enorme —sua madre ebbe venti figli, di cui ne sopravvissero diciotto—. Xini lavorava già per Fernando a Madrid, nella pasticceria. Ora la portò a Minorca perché si prendesse cura della casa.
+
+Quello che accadde dopo era forse inevitabile. Fernando veniva sempre più spesso. Si fermava sempre più a lungo. Finché non smise di ripartire. Si era innamorato di Xini. Paca, venutolo a sapere, abbandonò la tenuta e andò a vivere a Mahón. E questa casa, quella che avete davanti, divenne il focolare di Fernando e Xini.
+
+Lui la riempì di tutto ciò che lei meritava: statue di marmo delle quattro stagioni in giardino, tende di velluto rosso, un letto dalle sbarre dorate con lenzuola di seta. Fernando, pittore dilettante, la ritraeva sotto il porticato mentre la brezza entrava da queste stesse finestre che state osservando adesso. Per darvi un'idea di chi fosse Xini: si racconta che camminasse da questa tenuta fino al paese con un vassoio di pastissets in equilibrio sulla testa, eretta come una regina, con i suoi gioielli addosso e i tacchi —sì, i tacchi su una strada sterrata—. A Ferreries la chiamavano la Gilda, come l'attrice del cinema. Era quel tipo di donna.
+
+Vissero qui la loro età d'oro. Isolati, sì. Ma liberi.
+
+Finché Fernando morì, nel gennaio del 1941. Aveva 73 anni.
+
+E allora, il silenzio. Immaginate questa casa senza la sua voce, senza le sue feste, senza il profumo dei dolci che sfornava. Tre mesi prima di morire, sapendo ciò che stava per arrivare, Fernando aveva fatto l'unica cosa che poteva: dividere la sua vita in due. La casa e il giardino li cedette a Xini, in vita. Tutto il resto —le pasticcerie, le proprietà di Mahón, il denaro— andò a Paca, la sua moglie legittima.
+
+Da un giorno all'altro, Xini si ritrovò con le pareti, ma senza nulla dentro. Licenziò il giardiniere. Comprò galline, maiali, un paio di mucche da latte. E dove prima c'erano marmo e musica, cominciarono a comparire animali dappertutto. Le mucche si grattavano contro le statue delle quattro stagioni. I maiali dormivano dove un tempo si ballava. Xini imparò a mungere, a mietere, a fare il formaggio —un formaggio bianco e salato che vendeva nelle botteghe di Ferreries—. La povertà la spinse a rubare ortaggi dalle tenute vicine per sopravvivere. Ma non smise mai di camminare eretta. E sempre coi tacchi: alla fine, con le mani distrutte dal lavoro, non riusciva più a infilarseli da sola. Camminava scalza fino a casa della sua amica Rafela, portando le scarpe in una borsa, e le chiedeva di aiutarla a metterseli. Sempre col tacco.
+
+Venticinque anni resistette qui, da sola. Senza arrendersi. Senza andarsene. Come se andarsene significasse tradire la memoria di Fernando.
+
+Morì nell'ottobre del 1966, a 69 anni. La trovarono le sue amiche in cucina, seduta su una sedia, con la testa appoggiata sul tavolo. Sulla sua tomba, nel cimitero di Mahón, non c'è alcuna lapide che ne ricordi il nome.
+
+I suoi fratelli arrivarono dalla penisola, vendettero il poco che aveva un valore e bruciarono il resto. Letteralmente. Ammassarono materassi, ritratti, quadri, lettere, tappeti, mobili —un'intera vita— nel cortile, e vi appiccarono il fuoco. Cenere e silenzio chiusero la storia di Fernando e Xini.
+
+Ma la terra ricorda.
+
+Con il passare degli anni, questa tenuta cambiò di mano più volte, finché qualcuno vide in essa ciò che Fernando aveva visto nel 1917: non un affare, ma una possibilità. Quello che oggi vedete intorno a voi —l'hotel, il caseificio, la cantina, i vigneti— è un atto di resurrezione. È la prova che un luogo che ha conosciuto l'amore, la decadenza e l'abbandono può rinascere e dare frutti. Frutti che oggi, letteralmente, potrete assaporare.
+
+Camminate ora verso sinistra, dove troverete la segnaletica del punto numero due. Vi attende un giardino che parla in silenzio.`},
+
+{id:'punto-2',num:'2',cat:'GIARDINO DELLE SCULTURE',title:'Dieci voci nella spirale',nextLabel:'Le Sculture una a una',
+trans:`Avete appena ascoltato una storia di fuoco. I fratelli di Xini bruciarono tutto ciò che si trovava in questa tenuta: i quadri, le lettere, i mobili, la memoria. E per anni, qui non ci fu nulla. Solo terra silenziosa.
+
+Quello che avete ora davanti è la risposta.
+
+Prima di guardare le sculture, vi chiedo di osservare il suolo. Fate attenzione alla forma del sentiero che state per percorrere. La vedete? È una spirale. Non è una decorazione: è una scelta. Questo giardino, che occupa più di diecimila metri quadrati, è stato progettato dal paesaggista Josep Bosch Espelta, discepolo del grande Nicolau Maria Rubió i Tudurí. E Bosch scelse la spirale perché è la forma che assume la vita. È nelle galassie, nelle conchiglie delle lumache, nella doppia elica del DNA. Se il tracciato vi ricorda qualcosa, probabilmente è il Museo Guggenheim di New York: il disegno di questo giardino si ispira direttamente alla rampa elicoidale di Frank Lloyd Wright. Voi, camminando lungo questo sentiero, percorrerete quella stessa idea: il cammino dell'essere umano sulla Terra.
+
+Ciò che accadde qui per riempirlo di voci fu straordinario. Nel maggio del 2003, Minorca festeggiava dieci anni come Riserva della Biosfera, e per celebrarlo si organizzò il Primo Simposio Internazionale Hort Sant Patrici. Per venticinque giorni, quattordici artisti provenienti da tutto il mondo —una paraguaiana, un italiano, una coreana, un egiziano, un rumeno, un haitiano residente in Belgio...— convissero in questa tenuta. Mangiarono insieme, discussero insieme, lavorarono la pietra insieme. E da quella convivenza nacquero dieci sculture scolpite in marmo di Carrara. Dieci risposte diverse a una stessa domanda: qual è il rapporto dell'essere umano con la natura?
+
+Durante la passeggiata, le incontrerete una a una. Vedrete la fontana di Nélida Mendoza, l'artista paraguaiana, che ha usato l'acqua come materia viva: l'acqua cade sulla pietra e la modella lentamente, così come il tempo modella la Terra. È l'unica opera che non si trova qui in giardino; la troverete accanto al lago, perché il suo messaggio aveva bisogno di un altro scenario.
+
+Troverete la Bilancia di Giacomo Santini, giovanissimo scultore italiano che ha voluto ricordarci quanto sia fragile l'equilibrio tra l'uomo e la natura. Le mani che vedrete nell'opera sono reali: sono calchi delle mani di bambini che vennero durante il simposio.
+
+E vedrete la Terra di George Dan Istrate, lo scultore rumeno: una sfera perfetta spezzata da un taglio netto. È l'intervento dell'uomo. Se non cambiamo rotta, la frattura sarà irreversibile.
+
+Così, scultura dopo scultura, questo giardino vi parlerà. Ascoltatelo. Ogni opera è una lettera d'amore —o di avvertimento— all'isola che ci accoglie.
+
+Prendetevi il vostro tempo. Quando siete pronti, seguite la spirale fino al punto tre, dove la memoria di questa terra si fa liquida. E se desiderate conoscere ogni scultura nel dettaglio, restate: percorreremo le dieci voci di questo giardino, una a una.`},
+
+{id:'punto-2b',num:'2b',cat:'LE SCULTURE UNA A UNA',title:'Marmo con un nome',nextLabel:'Vigneti',
+trans:`Nélida Mendoza — Paraguay.
+Iniziamo da quella che non si trova qui. L'opera di Nélida si trova nel lago dell'hotel, e c'è una ragione potente: la sua materia prima non è solo la pietra, ma l'acqua. Nélida utilizza l'acqua come un elemento vivo che trasforma la scultura con il passare del tempo. L'acqua dà lentamente forma a una fontana che rappresenta la Terra. È un'opera che cambia, che invecchia, che respira. Per questo doveva trovarsi dove l'acqua comanda.
+
+Giacomo Santini — Italia.
+Giacomo era poco più che un ragazzo quando arrivò al simposio, ma il suo messaggio era quello di un saggio. La sua «Bilancia» ci parla del fragile equilibrio tra la forza della natura e quella dell'uomo. Le mani che vedete nell'opera non sono inventate: sono calchi reali delle mani di bambini che parteciparono durante quei venticinque giorni. L'innocenza che sorregge il peso del mondo.
+
+Oliviero Bertolasso — Italia e Germania.
+L'italo-tedesco ha scelto la figura umana per lanciare un messaggio scomodo. La sua opera è figurativa e deliberatamente pessimista: ci mette di fronte al futuro della natura e alla responsabilità che abbiamo nella sua conservazione. Non è una scultura che cerca di piacere; cerca di mettere a disagio. E in ciò risiede la sua forza.
+
+Shin Myong-Ok — Corea.
+L'artista coreana ci conduce sul terreno spirituale. La sua scultura evoca l'imposizione delle mani, quel gesto universale che, a seconda della cultura, può significare guarigione o distruzione, benedizione o condanna. Le forme che vedete suggeriscono mani aperte sulla natura. La domanda che lascia in sospeso è potente: stiamo guarendo la Terra o la stiamo ammalando?
+
+Tristán Casamajor — Haiti, residente in Belgio.
+Tristán ha creato un enorme totem che gioca con gli elementi e utilizza il sole come protagonista. È, letteralmente, una meridiana: l'evoluzione naturale della Terra segnata dalla luce. Se osservate bene le forme del totem, scoprirete silhouette che ricordano il corpo umano. Il tempo della natura e il tempo dell'uomo, che si fondono nella stessa pietra.
+
+Said Badr — Egitto.
+L'egiziano ha concepito un'opera verticale, quasi monumentale, dedicata a esaltare la grandezza della natura a Minorca. La verticalità non è casuale: è la terra che si erge, che si innalza, che reclama la propria presenza di fronte a un essere umano che tende a guardare solo in avanti. Said ci chiede di guardare verso l'alto.
+
+George Dan Istrate — Romania.
+Questa è una delle sculture più d'impatto del giardino. Il giovane rumeno ha scolpito una sfera perfetta —la Terra— per poi spezzarla con un taglio trasversale netto. Quell'incisione è l'intervento dell'uomo: preciso, freddo, irreversibile se non agiamo in tempo. La perfezione spezzata. Un monito scolpito nel marmo di Carrara.
+
+Toni Capó — Maiorca.
+Il maiorchino ha lavorato per la prima volta con il marmo per questo simposio, e ha scelto un tema che conosce bene: la fragilità dell'essere umano di fronte alla durezza della natura. La sua scultura figurativa evoca la forma delle rocce aspre della costa settentrionale dell'isola, quella costa flagellata senza pietà dalla tramontana. L'uomo scolpito nella roccia, che resiste al vento. O che cerca di farlo.
+
+Filippo Tincolini — Italia.
+Filippo utilizza il corpo umano come veicolo concettuale. La sua opera rappresenta un pube femminile e parla di fertilità, dell'origine di ogni vita. È un'opera diretta, senza metafore intermedie: la vita nasce dal corpo, e il corpo nasce dalla terra. Il cerchio che si chiude.
+
+Ognuna di queste dieci opere è stata creata qui, in questa tenuta, con marmo di Carrara portato appositamente per il simposio. Gli artisti convissero per venticinque giorni, dormirono qui, mangiarono qui, respirarono quest'aria. E si percepisce: queste sculture non sono pezzi da museo trasportati; sono nate da questa terra e per questa terra.
+
+Prendetevi tutto il tempo che vi serve. Quando siete pronti, seguite la spirale fino al punto tre.
+.`},
+
+{id:'punto-3',num:'3',cat:'VIGNETI',title:'Viti sopravvissute al silenzio',nextLabel:'Caseificio',
+trans:`Avete appena percorso un giardino che oggi è uno degli angoli più intimi di Sant Patrici.
+Anni addietro, ai tempi di Xini e Fernando, il giardino dava vita a feste della vendemmia, cene sotto le stelle, incontri in cui un pescatore di Fornells poteva sedersi accanto a un ambasciatore e nessuno chiedeva da dove venissi, ma solo se volessi restare.
+Xini e Fernando avevano compreso qualcosa che poche persone comprendono: che un luogo prende vita solo quando lo riempi di persone. E che la bellezza, se non la condividi, non serve a nulla.
+
+Qui nei Vigneti non ci sono sculture né giardini. Solo filari di vigne sotto il sole. Sembra semplice. Ma queste viti che vedete sono sopravvissute. E per capire il perché, dovete conoscere una storia che comincia più di duemila anni fa.
+
+I romani facevano già vino a Minorca. Quest'isola, battuta dalla tramontana e accarezzata dal Mediterraneo, si rivelò un luogo straordinario per la vite. Per secoli, il vino minorchino fu un segreto ben custodito. Finché non arrivarono i britannici.
+
+Nel XVIII secolo, Minorca passò nelle mani dell'Impero Britannico, e con essi arrivò una sete insaziabile. La Royal Navy aveva bisogno di vino, i commercianti volevano vino, e l'isola intera si trasformò in un vigneto galleggiante. Il porto di Mahón esportava milioni di litri. Fu l'età dell'oro.
+
+E poi, il disastro. Alla fine del XIX secolo, un insetto microscopico chiamato fillossera attraversò l'Atlantico nascosto in alcune viti americane e devastò i vigneti di tutta Europa. Minorca non si salvò. In pochi anni, ciò che aveva impiegato secoli a crescere scomparve. E il silenzio si installò su questa terra per più di un secolo.
+
+Non fu che nel 2000 che alcuni coraggiosi cominciarono a piantare di nuovo. E nel 2002, Sant Patrici decise di unirsi a quella rinascita. Furono piantati tra due e tre ettari di vigneti dove prima c'era solo campo vuoto. Nel 2005 fu fondata ufficialmente la cantina. E nel 2008 fu imbottigliato il primo vino. Sei anni dalla vite al calice. Così lenta è la pazienza quando si fa bene.
+
+Le varietà che vedete qui non sono state scelte a caso.
+Merlot, Cabernet Sauvignon e Syrah per i rossi.
+Chardonnay, Moscato e Prensal per i bianchi.
+Sono uve che amano le condizioni estreme: il sole brutale dell'estate minorchina, la tramontana che indurisce la buccia dell'uva e ne concentra i sapori, e la brezza marina che apporta quella sottile salinità che poi ritroverete nel calice.
+
+Qui tutto è una questione di equilibrio. Il caldo dà zucchero, che si traduce in corpo e alcol. Il vento e il fresco notturno preservano l'acidità, che regala freschezza ed eleganza. Il risultato è un vino che può nascere solo qui. Un vino con denominazione Vi de la Terra Illa de Menorca.
+
+Guardate le viti per un momento. Sembrano modeste, quasi fragili. Ma sotto il suolo, le loro radici si estendono per metri e metri alla ricerca di acqua e minerali. Ciò che non si vede è ciò che conta. Come in tante cose.
+
+Camminate verso il punto quattro. Stiamo per entrare in uno dei luoghi più antichi di questa tenuta: il luogo in cui le mani trasformano il latte in storia.`},
+
+{id:'punto-4',num:'4',cat:'CASEIFICIO',title:'Dove le mani modellano il tempo',nextLabel:'Cantina',
+trans:`Vi trovate davanti al nostro caseificio, e voglio che vi prepariate a qualcosa. Se veniste la mattina, vedreste attraverso i vetri un rituale che qui si ripete esattamente come duecento anni fa. I nostri maestri casari modellano ogni forma, una a una, con le mani. Senza stampi industriali. Senza scorciatoie. Solo un panno di cotone —che chiamiamo «fogasser»—, una cordicella —il «lligam»— e la pressione di mani che sanno esattamente quanta forza applicare.
+
+Quel sapere non si impara sui libri. Si eredita. Si trasmette di mano in mano, di gesto in gesto, lungo più di trent'anni di attività, nel nostro caso.
+
+Lasciate che vi spieghi come nasce un formaggio a Sant Patrici, passo dopo passo.
+
+Tutto comincia dal latte. Latte fresco di vacca del nostro territorio, della campagna di Minorca.
+La qualità di quel latte determina tutto: il pascolo che mangiano le vacche, la brezza marina che impregna i campi, la terra calcarea di Minorca. Tutto questo si trova già nel latte prima che noi tocchiamo qualsiasi cosa.
+
+Il latte viene versato in grandi tini e vi si aggiunge caglio naturale. In circa quaranta minuti, il latte si trasforma: smette di essere liquido e diventa una massa gelatinosa, la cagliata.
+
+È un momento quasi magico, una metamorfosi silenziosa.
+
+Allora entrano in gioco le mani. Il maestro casaro taglia la cagliata con uno strumento chiamato lira, in piccoli pezzi, perché rilasci il siero. Poi raccoglie quella cagliata e la avvolge nel fogasser, il panno di cotone tradizionale. Lo lega con il lligam, la cordicella, e inizia il processo di pressatura. Nella pressa, il siero residuo viene espulso grazie alla pressione esercitata da un peso di 4,6 kg sulla forma.
+
+Vedete quel disegno sulla parte superiore del formaggio, quella sorta di incisione in rilievo? La chiamiamo «mamella». Non è una decorazione: è l'impronta che lascia il panno quando viene annodato sulla cagliata. È la firma del metodo tradizionale. Se un formaggio ha la mamella, potete essere certi che mani umane gli hanno dato forma.
+
+Poi arriva il bagno in salamoia. Il formaggio viene immerso in una soluzione di acqua e sale per diverse ore. Il sale penetra lentamente, agisce come conservante naturale e inizia a definire il sapore. E da lì, il formaggio entra nella fase più misteriosa: la stagionatura. In celle a temperatura e umidità controllate, il tempo fa il suo lavoro. Settimane, mesi, a volte più di un anno.
+
+Il formaggio Mahón-Menorca ha Denominazione di Origine Protetta, il che significa che può essere prodotto solo su quest'isola, con latte di vacca della campagna minorchina, seguendo un metodo specifico e normative molto rigorose.
+
+È uno dei formaggi più antichi di Spagna —sono stati trovati resti di utensili caseari in siti preistorici di Minorca—. Stiamo parlando di un mestiere che ha più di tremila anni.
+
+E a Sant Patrici, quel mestiere si traduce in una famiglia di formaggi dalle personalità molto diverse.
+
+All'interno della nostra gamma con Denominazione di Origine troverete tre stagionature. Il Semistagionato, con più di 3 mesi di stagionatura in cella. È il nostro formaggio più versatile e quello che meglio rappresenta l'essenza della D.O.P.
+Segue lo Stagionato, che ha trascorso più tempo in cella, con più di 6 mesi di stagionatura. È più compatto, più intenso.
+Infine, l'Invecchiato, con più di 1 anno di stagionatura in cella. Un formaggio che è maturato pazientemente fino a sviluppare una profondità di sapore straordinaria: friabile e potente.
+
+Il nostro Formaggio fresco è prodotto nello stesso modo tradizionale. Tuttavia, si utilizza latte pastorizzato, senza aggiungere additivi né conservanti. Si caratterizza per un sapore molto delicato e un colore bianco intenso.
+La nostra ricetta è un bene molto prezioso, una ricetta ereditata, che non troverete in nessun'altra tenuta.
+
+Ma la curiosità dei nostri casari non si ferma qui. Produciamo anche una linea gourmet, in cui giochiamo con erbe e sapori aromatici.
+
+Nella nostra bottega-museo troverete utensili che venivano usati dai casari di Sant Patrici di un tempo. Presse di legno originali, gli stampi, e così via.
+Sono oggetti umili, logorati dall'uso, ma sono i testimoni muti di un mestiere che ci rifiutiamo di lasciar morire.
+
+Camminate ora verso il punto cinque, dove troverete la nostra cantina.`},
+
+{id:'punto-5',num:'5',cat:'CANTINA',title:'Dove il silenzio crea',nextLabel:'Negozio Museo',
+trans:`Notate il cambiamento entrando qui. La temperatura scende e la luce si attenua.
+
+Vi trovate nella cantina di Sant Patrici.
+Se il caseificio era il luogo delle mani, questo è il luogo della pazienza.
+
+Fare il vino è, in fondo, una negoziazione con il tempo. E quella negoziazione comincia molto prima di arrivare qui, nelle vigne che avete appena visto.
+
+Tutto parte dalla vendemmia. C'è un istante preciso —a volte una questione di giorni— in cui l'uva raggiunge l'equilibrio perfetto tra zucchero e acidità. Se ti anticipi, il vino sarà esile e senza corpo. Se ti attardi, perderà freschezza e guadagnerà un eccesso di alcol. A Minorca, dove il caldo estivo accelera la maturazione, quel margine è ancora più stretto. Bisogna essere rapidi e precisi. Si raccoglie alle prime ore del mattino, con il fresco della notte ancora sulla buccia dell'uva, perché arrivi in cantina nelle migliori condizioni.
+
+Una volta qui dentro, l'uva comincia la sua trasformazione. Il primo passo è la diraspatura: separare ogni acino dal raspo, quella parte legnosa che conferirebbe amarezza e astringenza al vino. Si procede con cautela, senza rompere i vinaccioli, che potrebbero anch'essi rilasciare sapori indesiderati.
+
+Poi arriva la pigiatura, una pressatura delicata che libera il mosto —il succo— senza schiacciare eccessivamente le bucce.
+Per i vini bianchi utilizziamo Prensal, Chardonnay e Moscato. Il mosto viene separato rapidamente dalle bucce per ottenere un succo pulito e delicato.
+Per i rossi utilizziamo Merlot, Cabernet Sauvignon, Syrah. Il mosto fermenta a contatto con le bucce per diversi giorni, perché è lì che risiedono il colore, i tannini e gran parte del sapore.
+
+Ed è qui che Sant Patrici fa qualcosa che ci distingue: fermentiamo a temperature molto basse, intorno ai quattordici gradi centigradi, decisamente meno del consueto. Perché? Perché una fermentazione lenta è come una lunga conversazione: estrae sfumature che una fermentazione rapida non scoprirebbe mai. I lieviti lavorano con calma, senza stress, e producono aromi più fini, più complessi. Le note floreali, la frutta elegante, quella sensazione di freschezza in bocca: tutto questo ha bisogno di tempo e di freddo.
+
+Durante la fermentazione, lo zucchero dell'uva si trasforma in alcol e anidride carbonica. È un processo naturale, ancestrale, che l'essere umano ha scoperto migliaia di anni fa e che, nella sua essenza, non è cambiato: l'uva vuole diventare vino. Noi ci limitiamo ad accompagnarla.
+
+Terminata la fermentazione, arriva il riposo. Guardatevi intorno: in quelle vasche che vedete, il vino dorme per mesi. Ma non è un sonno passivo. Il vino respira, una quantità minuscola di ossigeno lo trasforma lentamente: ammorbidisce i tannini —quella sensazione di asciuttezza in bocca—, arrotonda il corpo e lascia emergere note nuove che l'uva da sola non avrebbe mai saputo dare.
+
+L'enologo decide quanto tempo riposa ogni vino, come un direttore d'orchestra che assegna a ogni strumento il suo momento.
+
+Dopodiché, il vino viene chiarificato e filtrato 2 o 3 volte, con filtri molto fini.
+
+Una volta filtrato e chiarificato, non resta che imbottigliare, in bottiglia di vetro. Lì il vino continua a evolversi in silenzio e nell'oscurità, affinando i suoi aromi, integrando i suoi sapori, finché qualcuno non lo stapperà per completare il ciclo.
+
+Tutti i nostri vini portano il marchio «Vi de la Terra Illa de Menorca», la certificazione che garantisce che sono nati da queste vigne, sotto questo sole e questo vento, e che sono stati prodotti interamente sull'isola.
+
+Dalle viti che avete visto fuori fino al calice che assaggerete tra pochi minuti, saranno passati dei mesi. Ogni bottiglia di Sant Patrici è tempo condensato. Tempo di sole, di vento, di mani, di attesa.`},
+
+{id:'punto-6',num:'6',cat:'NEGOZIO MUSEO',title:'Il momento di assaporare',nextLabel:null,
+trans:`E ora sì: è arrivato il momento di smettere di ascoltare e iniziare ad assaporare. Dirigetevi verso la nostra bottega-museo, dove vi attende un abbinamento dei nostri formaggi e dei nostri vini. Non abbiate fretta. Lasciate che il vino pulisca il palato, che la grassezza del formaggio abbracci l'acidità. Cercate i sapori che vi ho descritto. Perché tutto ciò che avete ascoltato oggi —la storia di Fernando e Xini, la spirale del giardino, le viti sopravvissute alla fillossera, le mani del casaro, il riposo del vino— tutto questo è, in qualche modo, in ciò che state per assaggiare.
+
+Godetevelo. Questo momento è vostro.`}
+]
+};
+
+let lang = 'es';
+let currentStop = 0;
+let isPlaying = false;
+let playbackRate = 1;
+const audio = document.getElementById('audioEl');
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function setLang(l) {
+  lang = l;
+  try { localStorage.setItem('sp_lang', l); } catch(e){}
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.lang === l);
+  });
+  document.getElementById('welcomeSub').textContent = UI[l].subtitle;
+  document.getElementById('startBtn').textContent = UI[l].start;
+}
+
+(function initWelcome() {
+  const sel = document.getElementById('langSelector');
+  LANGS.forEach(l => {
+    const b = document.createElement('button');
+    b.className = 'lang-btn' + (l === lang ? ' active' : '');
+    b.dataset.lang = l;
+    b.textContent = LANG_LABELS[l];
+    b.addEventListener('click', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      setLang(l);
+    });
+    sel.appendChild(b);
+  });
+  document.getElementById('welcomeSub').textContent = UI[lang].subtitle;
+  document.getElementById('startBtn').textContent = UI[lang].start;
+  document.getElementById('startBtn').addEventListener('click', function() {
+    renderStopList();
+  });
+})();
+
+function renderStopList() {
+  const ui = UI[lang];
+  const stops = STOPS[lang];
+  document.getElementById('listSub').textContent = ui.subtitle;
+  document.getElementById('changeLangBtn').textContent = 'IDIOMA (' + LANG_LABELS[lang].toUpperCase() + ')';
+  document.getElementById('changeLangBtn').onclick = () => { stopAudio(); showScreen('welcome'); };
+  const c = document.getElementById('stopsContainer');
+  c.innerHTML = '';
+  stops.forEach((s, i) => {
+    const card = document.createElement('div');
+    card.className = 'stop-card fade-in';
+    card.style.animationDelay = (i * 0.06) + 's';
+    card.innerHTML = `
+      <div class="stop-num ${s.num.includes('b') ? 'sub' : ''}">${s.num}</div>
+      <div class="stop-info">
+        <div class="stop-cat">${s.cat}</div>
+        <div class="stop-title">${s.cat}</div>
+      </div>
+      <div class="stop-arrow">→</div>`;
+    card.onclick = () => openStop(i);
+    c.appendChild(card);
+  });
+  showScreen('stoplist');
+}
+
+function openStop(index) {
+  currentStop = index;
+  const ui = UI[lang];
+  const s = STOPS[lang][index];
+  document.getElementById('detailNum').textContent = s.num;
+  document.getElementById('detailCat').textContent = s.cat;
+  document.getElementById('detailTitle').textContent = s.title || '';
+  document.getElementById('transLabel').textContent = ui.readTrans;
+  document.getElementById('transInner').textContent = s.trans;
+  const nextBtn = document.getElementById('nextBtn');
+  if (s.nextLabel) {
+    nextBtn.style.display = 'flex';
+    nextBtn.innerHTML = ui.next + ': ' + s.nextLabel + ' →';
+    nextBtn.onclick = () => openStop(index + 1);
+  } else {
+    nextBtn.style.display = 'flex';
+    nextBtn.innerHTML = ui.endTitle;
+    nextBtn.onclick = () => showEnd();
+  }
+  resetPlayer();
+  loadAudio(s.id);
+  document.getElementById('transToggle').classList.remove('open');
+  document.getElementById('transText').classList.remove('open');
+  showScreen('detail');
+}
+
+function showEnd() {
+  const ui = UI[lang];
+  document.getElementById('endTitle').textContent = ui.endTitle;
+  document.getElementById('endText').textContent = ui.endText;
+  document.getElementById('restartBtn').textContent = ui.restart;
+  document.getElementById('restartBtn').onclick = () => showScreen('welcome');
+  stopAudio();
+  showScreen('endscreen');
+}
+
+function loadAudio(id) {
+  const errEl = document.getElementById('audioError');
+  const errMsg = document.getElementById('audioErrorMsg');
+  errEl.style.display = 'none';
+  audio.src = 'audio/' + lang + '/' + id + '.mp3';
+  audio.playbackRate = playbackRate;
+  audio.load();
+  audio.onerror = function() {
+    errEl.style.display = 'block';
+    errMsg.innerHTML = '⚠️ ' + UI[lang].errAudio + '<br><span>' + UI[lang].errSub + ' <b>audio/' + lang + '/</b></span>';
+  };
+}
+
+function resetPlayer() {
+  stopAudio();
+  document.getElementById('progressFill').style.width = '0%';
+  document.getElementById('currentTime').textContent = '0:00';
+  document.getElementById('totalTime').textContent = '0:00';
+  playbackRate = 1;
+  document.getElementById('speedBtn').textContent = '1x';
+}
+
+function stopAudio() {
+  audio.pause();
+  audio.currentTime = 0;
+  isPlaying = false;
+  document.getElementById('playBtn').textContent = '▶';
+}
+
+function togglePlay() {
+  if (audio.error || !audio.src) return;
+  if (isPlaying) {
+    audio.pause();
+    isPlaying = false;
+    document.getElementById('playBtn').textContent = '▶';
+  } else {
+    audio.play().then(function() {
+      isPlaying = true;
+      document.getElementById('playBtn').textContent = '⏸';
+    }).catch(function() {});
+  }
+}
+
+function rewind10() { audio.currentTime = Math.max(0, audio.currentTime - 10); }
+
+function cycleSpeed() {
+  var speeds = [1, 1.5, 2];
+  var i = (speeds.indexOf(playbackRate) + 1) % speeds.length;
+  playbackRate = speeds[i];
+  audio.playbackRate = playbackRate;
+  document.getElementById('speedBtn').textContent = playbackRate + 'x';
+}
+
+function fmtTime(s) {
+  if (!s || isNaN(s)) return '0:00';
+  var m = Math.floor(s / 60);
+  var sec = Math.floor(s % 60);
+  return m + ':' + (sec < 10 ? '0' : '') + sec;
+}
+
+audio.addEventListener('timeupdate', function() {
+  if (!audio.duration) return;
+  document.getElementById('progressFill').style.width = ((audio.currentTime / audio.duration) * 100) + '%';
+  document.getElementById('currentTime').textContent = fmtTime(audio.currentTime);
+});
+audio.addEventListener('loadedmetadata', function() {
+  document.getElementById('totalTime').textContent = fmtTime(audio.duration);
+});
+audio.addEventListener('ended', function() {
+  isPlaying = false;
+  document.getElementById('playBtn').textContent = '▶';
+});
+document.getElementById('progressBar').addEventListener('click', function(e) {
+  if (!audio.duration) return;
+  var rect = e.currentTarget.getBoundingClientRect();
+  audio.currentTime = ((e.clientX - rect.left) / rect.width) * audio.duration;
+});
+document.getElementById('playBtn').addEventListener('click', togglePlay);
+document.getElementById('rewindBtn').addEventListener('click', rewind10);
+document.getElementById('speedBtn').addEventListener('click', cycleSpeed);
+document.getElementById('backBtn').addEventListener('click', function() {
+  stopAudio();
+  renderStopList();
+});
+document.getElementById('transToggle').addEventListener('click', function() {
+  this.classList.toggle('open');
+  document.getElementById('transText').classList.toggle('open');
+});
+
+// ============ OFFLINE / PWA ============
+const DL_TEXTS = {
+  es:{title:'Preparando contenido sin conexión',desc:'Descargando audios para que puedas usar la audioguía sin internet. Solo se hace una vez.'},
+  cat:{title:'Preparant contingut sense connexió',desc:'Descarregant àudios perquè puguis fer servir l\'audioguia sense internet. Només es fa una vegada.'},
+  en:{title:'Preparing offline content',desc:'Downloading audio files so you can use the audio guide without internet. This only happens once.'},
+  fr:{title:'Préparation du contenu hors ligne',desc:'Téléchargement des audios pour utiliser l\'audioguide sans connexion. Cela ne se produit qu\'une fois.'},
+  de:{title:'Offline-Inhalte vorbereiten',desc:'Audiodateien werden heruntergeladen, damit Sie den Audioguide ohne Internet nutzen können. Nur einmalig.'},
+  it:{title:'Preparazione contenuti offline',desc:'Download degli audio per usare l\'audioguida senza connessione. Avviene solo una volta.'}
+};
+
+function detectInitialLang() {
+  try {
+    const saved = localStorage.getItem('sp_lang');
+    if (saved && DL_TEXTS[saved]) return saved;
+  } catch(e){}
+  const nav = (navigator.language || 'es').toLowerCase().slice(0,2);
+  if (nav === 'ca') return 'cat';
+  if (DL_TEXTS[nav]) return nav;
+  return 'es';
+}
+
+// Aplicar idioma guardado al cargar
+(function applyStoredLang(){
+  const stored = detectInitialLang();
+  if (stored && stored !== 'es') setLang(stored);
+})();
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', async () => {
+    try {
+      const reg = await navigator.serviceWorker.register('sw.js');
+      
+      if (navigator.storage && navigator.storage.persist) {
+        navigator.storage.persist().catch(()=>{});
+      }
+      
+      let cached = false;
+      try { cached = localStorage.getItem('sp_cached_v1') === '1'; } catch(e){}
+      
+      if (!cached) {
+        await navigator.serviceWorker.ready;
+        
+        const overlay = document.getElementById('downloadOverlay');
+        const fill = document.getElementById('downloadFill');
+        const status = document.getElementById('downloadStatus');
+        const titleEl = document.getElementById('downloadTitle');
+        const descEl = document.getElementById('downloadDesc');
+        
+        const dlLang = detectInitialLang();
+        const t = DL_TEXTS[dlLang];
+        titleEl.textContent = t.title;
+        descEl.textContent = t.desc;
+        overlay.classList.add('show');
+        
+        navigator.serviceWorker.addEventListener('message', (event) => {
+          const d = event.data || {};
+          if (d.type === 'PROGRESS') {
+            const pct = (d.done / d.total) * 100;
+            fill.style.width = pct + '%';
+            status.textContent = d.done + ' / ' + d.total;
+          } else if (d.type === 'DONE') {
+            try { localStorage.setItem('sp_cached_v1', '1'); } catch(e){}
+            fill.style.width = '100%';
+            status.textContent = '✓ ' + (d.total || 36) + ' / ' + (d.total || 36);
+            setTimeout(() => overlay.classList.remove('show'), 800);
+          }
+        });
+        
+        const sendCacheMsg = () => {
+          const target = navigator.serviceWorker.controller || reg.active;
+          if (target) target.postMessage({ type: 'CACHE_ALL' });
+        };
+        
+        if (navigator.serviceWorker.controller) {
+          sendCacheMsg();
+        } else {
+          navigator.serviceWorker.addEventListener('controllerchange', sendCacheMsg, { once: true });
+          // Fallback por si ya está activo pero sin controller
+          setTimeout(sendCacheMsg, 1000);
+        }
+      }
+    } catch (err) {
+      console.warn('SW falló:', err);
+    }
+  });
+}
+</script>
+</body>
+</html>
